@@ -1,0 +1,70 @@
+# CloudOps Manager: PostgreSQL + NestJS API + Next.js web.
+#   cp .env.example .env   (then replace every CHANGE_ME)
+#   docker compose up -d --build
+# Data lives in the named volume "pgdata": `docker compose down` keeps it, `docker compose down -v` deletes it.
+name: cloudops
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # no "ports": the database is only reachable from the other containers
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      # "db" is the compose service name: it only resolves inside the compose network
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-1h}
+      API_PORT: 4000
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-false}
+      MONITORING_INTERVAL_SECONDS: ${MONITORING_INTERVAL_SECONDS:-30}
+      METRICS_RETENTION_DAYS: ${METRICS_RETENTION_DAYS:-14}
+      TRUST_PROXY: '1'
+      # first start: migrations then (idempotent) seed of the administrator and optional demo data
+      RUN_SEED: ${RUN_SEED:-true}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?set ADMIN_EMAIL in .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-false}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+    ports:
+      - '${API_PORT:-4000}:4000' # Swagger UI: http://localhost:4000/api/docs
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      # server-side address of the API (container network), NOT what the browser uses:
+      # the browser only ever talks to this web container, which proxies to the API
+      API_INTERNAL_URL: http://api:4000
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    ports:
+      - '${WEB_PORT:-3000}:3000'
+
+volumes:
+  pgdata:
