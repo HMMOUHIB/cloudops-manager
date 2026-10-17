@@ -10,11 +10,11 @@ All figures below come from commands run on 2026-10-17 on the development machin
 | `npm run typecheck` | `tsc --noEmit` on both apps | 0 errors |
 | `npm test -w apps/api` | 7 unit suites (Jest, ESM mode) | **44 passed, 0 failed** |
 | `npm run test:e2e -w apps/api` | 4 integration suites against the isolated database `cloudops_test` | **53 passed, 0 failed** |
-| `npm test -w apps/web` | 4 suites (Jest + React Testing Library, jsdom) | **41 passed, 0 failed** |
+| `npm test -w apps/web` | 4 suites (Jest + React Testing Library, jsdom) | **42 passed, 0 failed** |
 | `npm run build` | `nest build` + `next build` | both succeed |
 | `npm audit --omit=dev` | known vulnerabilities in shipped dependencies | 0 |
 
-Total: **138 automated tests, all passing**. Unit coverage of the API (statements) is 21.5%: the services and controllers are verified by the e2e suite, which is not instrumented, so no overall coverage percentage is claimed.
+Total: **139 automated tests, all passing**. Unit coverage of the API (statements) is 21.5%: the services and controllers are verified by the e2e suite, which is not instrumented, so no overall coverage percentage is claimed.
 
 ## Safety of the e2e suite
 

@@ -4,7 +4,7 @@ export function PageHeader({ title, description, actions }: { title: string; des
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="text-[22px] leading-tight font-semibold">{title}</h1>
+        <h1 className="text-[26px] leading-tight font-extrabold tracking-tight">{title}</h1>
         {description && <p className="mt-1 max-w-2xl text-muted">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -25,10 +25,10 @@ export function Section({
   className?: string;
 }) {
   return (
-    <section className={`rounded-lg border border-line bg-surface ${className}`}>
+    <section className={`rounded-3xl border border-line/70 bg-surface ${className}`}>
       {(title || actions) && (
-        <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-          {title && <h2 className="text-[14px] font-semibold">{title}</h2>}
+        <div className="flex items-center justify-between gap-3 border-b border-line/70 px-5 py-3.5">
+          {title && <h2 className="text-[15px] font-bold">{title}</h2>}
           {actions}
         </div>
       )}

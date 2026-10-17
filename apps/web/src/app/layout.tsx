@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Sans } from 'next/font/google';
+import { Manrope } from 'next/font/google';
 import './globals.css';
 
-const plex = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-plex', display: 'swap' });
+const font = Manrope({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--font-main', display: 'swap' });
 
 export const metadata: Metadata = {
   title: { default: 'CloudOps Manager', template: '%s - CloudOps Manager' },
@@ -16,7 +16,7 @@ const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||t==
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={plex.variable} data-theme="dark" suppressHydrationWarning>
+    <html lang="en" className={font.variable} data-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

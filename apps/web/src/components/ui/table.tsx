@@ -41,7 +41,7 @@ export function DataTable<T extends { id: string }>({
     <div className="overflow-x-auto">
       <table className="w-full min-w-[640px] border-collapse text-left">
         <thead>
-          <tr className="border-b border-line text-[12px] text-muted">
+          <tr className="border-b border-line/70 text-[12px] text-muted">
             {columns.map((c) => {
               const active = sort?.sortBy === c.sortKey;
               return (
@@ -66,7 +66,7 @@ export function DataTable<T extends { id: string }>({
         </thead>
         <tbody className={loading ? 'opacity-60 transition-opacity' : ''}>
           {rows?.map((row) => (
-            <tr key={row.id} className="border-b border-line/60 last:border-0 hover:bg-raised/60">
+            <tr key={row.id} className="border-b border-line/60 last:border-0 hover:bg-raised/50">
               {columns.map((c, i) => (
                 <td key={c.header} className={`px-4 py-3 align-middle ${c.className ?? ''}`}>
                   {i === 0 && rowHref ? (

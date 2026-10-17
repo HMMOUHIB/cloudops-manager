@@ -65,7 +65,7 @@ export function LoginForm({ submit = defaultSubmit }: LoginFormProps) {
   return (
     <form onSubmit={onSubmit} noValidate className="flex w-full max-w-sm flex-col gap-4" aria-label="Sign in">
       <div>
-        <h2 className="text-xl font-semibold">Sign in</h2>
+        <h2 className="text-2xl font-extrabold">Sign in</h2>
         <p className="mt-1 text-muted">Use the account your administrator gave you.</p>
       </div>
       {error && (

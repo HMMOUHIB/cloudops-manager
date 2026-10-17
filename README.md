@@ -6,7 +6,7 @@ Full-stack platform to manage **projects, teams, servers, applications, monitori
 
 | Layer | Technology |
 |---|---|
-| Frontend | Next.js 16 (App Router), TypeScript, Tailwind CSS 4, SWR, Recharts |
+| Frontend | Next.js 16 (App Router), TypeScript, Tailwind CSS 4, SWR, Recharts; visual design based on `ref/clouds.mp4` |
 | Backend | NestJS 12, TypeScript, REST, Swagger/OpenAPI, class-validator |
 | Data | PostgreSQL 17, Prisma 7 (14 models) |
 | Security | JWT, Passport, Guards + role metadata, resource scoping, bcrypt, helmet, rate limit |

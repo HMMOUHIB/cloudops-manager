@@ -272,9 +272,18 @@ Chaque chiffre du tableau de bord a une source et un calcul définis (`Dashboard
 
 ## 8.1 Direction visuelle
 
-L'interface est conçue comme un **panneau de contrôle d'infrastructure** : thème sombre par défaut (anthracite bleuté), thème clair accessible en option (choix mémorisé), une police unique (IBM Plex Sans) avec chiffres tabulaires pour que les mesures s'alignent, et une seule couleur d'accent. Les couleurs de **statut** (vert, ambre, rouge) sont réservées à l'état des ressources et toujours accompagnées d'un libellé : la couleur n'est jamais le seul signal. Les écrans sont composés de sections délimitées par des filets et de tableaux denses, plutôt que d'une grille de cartes identiques.
+L'interface a été refondue à partir d'une **maquette de référence** fournie sous forme de vidéo (`ref/clouds.mp4`, un tableau de bord sombre de type « catalogue de jeux »). On en a repris le langage visuel, traduit dans le métier de l'exploitation : un **cadre d'application aux grands angles arrondis** flottant sur un fond lavande, une **barre d'icônes** à gauche, de **grandes tuiles colorées** (orange, violet, bleu, ambre) dont le pictogramme dépasse du coin, des **cartes « affiche »** sélectionnables, et un **panneau de détail** à droite avec des **jauges circulaires**.
 
-L'élément distinctif est la **frise de disponibilité de la flotte** sur le tableau de bord : pour chaque serveur, 48 segments colorés représentent sa disponibilité sur la période, ce qui montre immédiatement les pannes passées. Elle est construite à partir des vraies données agrégées de l'API.
+| Élément de la référence | Version CloudOps Manager |
+|---|---|
+| Tuiles colorées | Serveurs, alertes actives, incidents, applications (chacune est un lien) |
+| Rangée « récemment joués » | « Needs attention » : serveurs hors ligne, critiques, en avertissement ou en maintenance |
+| Cartes d'affiche | Une carte par serveur : couleur stable, statut, frise de disponibilité, nom |
+| Panneau de détail | Le serveur choisi : spécifications, jauges CPU / mémoire / disponibilité 24 h, courbe des 6 dernières heures |
+
+Les choix de base : thème sombre par défaut (indigo profond), thème clair en option (mémorisé), police **Manrope** avec chiffres tabulaires pour que les mesures s'alignent, un accent violet. Les couleurs de **statut** (vert, ambre, rouge) sont réservées à l'état des ressources et toujours accompagnées d'un libellé : la couleur n'est jamais le seul signal. Les badges posés sur les illustrations colorées utilisent une pastille sombre pour rester lisibles. La barre latérale affiche icône et libellé court (le nom complet est dans `aria-label`), ce qui garde les 14 destinations repérables, contrairement à une barre d'icônes seules.
+
+La **frise de disponibilité** (48 segments par serveur, construite à partir des vraies données agrégées de l'API) reste l'élément distinctif : elle apparaît sur chaque carte de serveur.
 
 ## 8.2 Pages
 
@@ -306,10 +315,10 @@ Contrôles étiquetés, indicateur de focus visible, navigation clavier, boîtes
 | `npm run typecheck` | `tsc --noEmit` | 0 erreur |
 | `npm test -w apps/api` | 7 suites unitaires | **44 réussis** |
 | `npm run test:e2e -w apps/api` | 4 suites d'intégration sur une vraie base PostgreSQL isolée | **53 réussis** |
-| `npm test -w apps/web` | 4 suites (Jest + Testing Library) | **41 réussis** |
+| `npm test -w apps/web` | 4 suites (Jest + Testing Library) | **42 réussis** |
 | `npm run build` | `nest build` et `next build` | succès |
 
-Soit **138 tests automatisés, tous réussis**. La couverture unitaire de l'API n'est que de 21,5 % des instructions, car les services sont vérifiés par la suite e2e, qui n'est pas instrumentée ; aucun pourcentage global n'est donc revendiqué.
+Soit **139 tests automatisés, tous réussis**. La couverture unitaire de l'API n'est que de 21,5 % des instructions, car les services sont vérifiés par la suite e2e, qui n'est pas instrumentée ; aucun pourcentage global n'est donc revendiqué.
 
 ## 9.2 Tests d'intégration
 
@@ -368,7 +377,7 @@ Le service `api` joint la base par le nom `db` ; le service `web` joint l'API pa
 
 # 13. Conclusion
 
-CloudOps Manager répond au cahier des charges : 14 entités reliées, 68 endpoints documentés, trois rôles avec une autorisation appliquée côté serveur et vérifiée par des tests (y compris l'isolation entre équipes), un monitoring simulé qui alimente de vraies alertes et de vrais incidents, une interface complète intégrée à l'API, 138 tests automatisés réussis et une documentation générée à partir du code. Les principaux choix d'architecture — proxy Next.js avec cookie `httpOnly`, périmètre par projet écrit une seule fois, jeton révocable par `tokenVersion`, simulation déterministe — sont expliqués et défendables. Le point à finaliser avant la soutenance est la **vérification de la pile Docker et le déploiement** sur une machine équipée, indiqués honnêtement comme non réalisés ici.
+CloudOps Manager répond au cahier des charges : 14 entités reliées, 68 endpoints documentés, trois rôles avec une autorisation appliquée côté serveur et vérifiée par des tests (y compris l'isolation entre équipes), un monitoring simulé qui alimente de vraies alertes et de vrais incidents, une interface complète intégrée à l'API, 139 tests automatisés réussis et une documentation générée à partir du code. Les principaux choix d'architecture — proxy Next.js avec cookie `httpOnly`, périmètre par projet écrit une seule fois, jeton révocable par `tokenVersion`, simulation déterministe — sont expliqués et défendables. Le point à finaliser avant la soutenance est la **vérification de la pile Docker et le déploiement** sur une machine équipée, indiqués honnêtement comme non réalisés ici.
 
 # 14. Annexes
 

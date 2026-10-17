@@ -1,57 +1,71 @@
 @import 'tailwindcss';
 
-/* Design tokens. Dark is the default; light is opt-in through the theme toggle (data-theme="light"). */
+/* Design tokens, taken from the reference concept (ref/clouds.mp4): a navy-indigo app frame floating on a
+   lavender backdrop, a violet accent and four saturated tile colours. Dark is the default; light is opt-in. */
 :root {
-  --canvas: #0c1116;
-  --surface: #131a21;
-  --raised: #1a232c;
-  --line: #26323d;
-  --fg: #e6edf3;
-  --muted: #8b9baa;
-  --accent: #6e8bff;
-  --accent-fg: #0c1116;
-  --ok: #46c27a;
-  --warn: #f2b84b;
-  --crit: #ff6b6b;
+  --backdrop: #4a4b7e;
+  --canvas: #121130;
+  --rail: #17163c;
+  --surface: #1b1a45;
+  --raised: #262560;
+  --line: #2f2e6b;
+  --fg: #f1f0ff;
+  --muted: #a3a2d0;
+  --accent: #c4a1ff;
+  --accent-solid: #7c3aed;
+  --accent-fg: #ffffff;
+  --ok: #3ddc97;
+  --warn: #ffb02e;
+  --crit: #ff6b82;
+  --tile-orange: linear-gradient(135deg, #f04a2b, #ff7a45);
+  --tile-violet: linear-gradient(135deg, #5b21b6, #8b5cf6);
+  --tile-blue: linear-gradient(135deg, #2563eb, #56b0ff);
+  --tile-amber: linear-gradient(135deg, #f59e0b, #ffc933);
   color-scheme: dark;
 }
 
 :root[data-theme='light'] {
-  --canvas: #f4f6f9;
+  --backdrop: #cfcff0;
+  --canvas: #f6f5ff;
+  --rail: #ffffff;
   --surface: #ffffff;
-  --raised: #edf1f5;
-  --line: #d3dbe3;
-  --fg: #131a21;
-  --muted: #566677;
-  --accent: #3555d6;
+  --raised: #ecebfa;
+  --line: #dcdaf2;
+  --fg: #17163c;
+  --muted: #5b5a8a;
+  --accent: #5b2fd0;
+  --accent-solid: #6d28d9;
   --accent-fg: #ffffff;
-  --ok: #1b7f47;
-  --warn: #99650f;
-  --crit: #c22f2f;
+  --ok: #12804f;
+  --warn: #8f5a00;
+  --crit: #c4264a;
   color-scheme: light;
 }
 
 @theme inline {
+  --color-backdrop: var(--backdrop);
   --color-canvas: var(--canvas);
+  --color-rail: var(--rail);
   --color-surface: var(--surface);
   --color-raised: var(--raised);
   --color-line: var(--line);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-solid: var(--accent-solid);
   --color-accent-fg: var(--accent-fg);
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-crit: var(--crit);
-  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-main), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
-  background: var(--canvas);
+  background: var(--backdrop);
 }
 
 body {
-  background: var(--canvas);
+  background: var(--backdrop);
   color: var(--fg);
   font-family: var(--font-sans);
   font-size: 14px;
@@ -68,6 +82,13 @@ body {
 
 dialog::backdrop {
   background: rgb(5 8 11 / 0.65);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes pulse-dot {

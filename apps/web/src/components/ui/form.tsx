@@ -1,7 +1,7 @@
 import { type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes, useId } from 'react';
 
 const control =
-  'w-full rounded-md border border-line bg-canvas px-3 text-fg placeholder:text-muted/70 focus-visible:border-accent disabled:opacity-60 aria-[invalid=true]:border-crit';
+  'w-full rounded-xl border border-line bg-canvas/70 px-3.5 text-fg placeholder:text-muted/70 focus-visible:border-accent disabled:opacity-60 aria-[invalid=true]:border-crit';
 
 export function Field({
   label,
@@ -36,11 +36,11 @@ export function Field({
 }
 
 export const Input = ({ className = '', ...p }: InputHTMLAttributes<HTMLInputElement>) => (
-  <input className={`${control} h-9 ${className}`} {...p} />
+  <input className={`${control} h-10 ${className}`} {...p} />
 );
 
 export const Select = ({ className = '', ...p }: SelectHTMLAttributes<HTMLSelectElement>) => (
-  <select className={`${control} h-9 pr-8 ${className}`} {...p} />
+  <select className={`${control} h-10 pr-8 ${className}`} {...p} />
 );
 
 export const Textarea = ({ className = '', ...p }: TextareaHTMLAttributes<HTMLTextAreaElement>) => (
@@ -50,7 +50,7 @@ export const Textarea = ({ className = '', ...p }: TextareaHTMLAttributes<HTMLTe
 export function Checkbox({ label, ...p }: InputHTMLAttributes<HTMLInputElement> & { label: string }) {
   return (
     <label className="flex items-center gap-2 text-[13px]">
-      <input type="checkbox" className="size-4 accent-[var(--accent)]" {...p} />
+      <input type="checkbox" className="size-4 accent-[var(--accent-solid)]" {...p} />
       {label}
     </label>
   );

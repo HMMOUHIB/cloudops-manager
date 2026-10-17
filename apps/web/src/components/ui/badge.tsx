@@ -40,11 +40,15 @@ const toneOf: Record<string, Tone> = {
   MEMBER: 'neutral',
 };
 
-export function Badge({ value, tone, label }: { value: string; tone?: Tone; label?: string }) {
+export function Badge({ value, tone, label, onArt }: { value: string; tone?: Tone; label?: string; /** sits on coloured artwork: dark pill, coloured dot */ onArt?: boolean }) {
   const t = tone ?? toneOf[value] ?? 'neutral';
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[12px] font-medium ${tones[t]}`}>
-      <span aria-hidden className="size-1.5 rounded-full bg-current" />
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[12px] font-semibold ${
+        onArt ? 'border-white/15 bg-black/55 text-white backdrop-blur-sm' : tones[t]
+      }`}
+    >
+      <span aria-hidden className="size-1.5 rounded-full bg-current" style={onArt ? { color: toneColor(t) } : undefined} />
       {label ?? humanize(value)}
     </span>
   );

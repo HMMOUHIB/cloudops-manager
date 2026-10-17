@@ -8,12 +8,11 @@ jest.mock('next/navigation', () => ({
 }));
 
 function renderAs(role: string) {
-  global.fetch = (() =>
-    Promise.resolve({
-      ok: true,
-      status: 200,
-      json: () => Promise.resolve({ id: 'u', name: 'Test User', email: 't@x.io', role, isActive: true }),
-    })) as never;
+  const json = (body: unknown) => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(body) });
+  global.fetch = ((url: string) =>
+    String(url).includes('/dashboard/summary')
+      ? json({ alerts: { active: 3 } })
+      : json({ id: 'u', name: 'Test User', email: 't@x.io', role, isActive: true })) as never;
   render(
     <SWRConfig value={{ provider: () => new Map() }}>
       <Shell>
@@ -31,9 +30,14 @@ describe('role-aware navigation', () => {
 
   it.each(['DEVOPS', 'VIEWER'])('hides user administration from %s', async (role) => {
     renderAs(role);
-    await screen.findAllByText('Test User');
+    await screen.findByRole('link', { name: 'My profile, Test User' });
     expect(screen.queryByRole('link', { name: 'Users and roles' })).not.toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: 'Servers' }).length).toBeGreaterThan(0);
+  });
+
+  it('shows the number of active alerts on the bell', async () => {
+    renderAs('VIEWER');
+    expect(await screen.findByRole('link', { name: '3 active alerts' })).toBeInTheDocument();
   });
 
   it('labels the data honestly as simulated', async () => {

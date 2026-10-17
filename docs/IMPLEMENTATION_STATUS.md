@@ -12,7 +12,7 @@ _Last updated after Phase 10. All phases are done except the items listed under 
 
 ## Verified results
 - `npm run lint`, `npm run typecheck`: clean.
-- API unit 44, API e2e 53 (isolated DB), web 41: all pass. `npm run build`: OK. `npm audit --omit=dev`: 0.
+- API unit 44, API e2e 53 (isolated DB), web 42: all pass. `npm run build`: OK. `npm audit --omit=dev`: 0.
 
 ## Open (needs a machine/account this environment did not have)
 1. **Docker**: build both images and run `docker compose up -d --build`; verify 3 healthy services and that data survives `docker compose down` / `up` (see `DEPLOYMENT.md`). Docker was not installed here.

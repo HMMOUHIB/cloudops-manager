@@ -16,7 +16,7 @@ Format : **5 min de présentation, 10 min de démonstration, 5 min de questions*
 | Min | Diapositive | Message à dire |
 |---|---|---|
 | 0:00 | **Titre et problème** | « Une entreprise a des serveurs et des applications partout. CloudOps Manager centralise projets, serveurs, supervision, alertes et incidents. Projet réalisé seul avec NestJS, Next.js et PostgreSQL. » |
-| 0:45 | **Ce que fait l'application** | Les 8 modules : authentification, projets, serveurs, applications, monitoring, alertes, dashboard, déploiement. Chiffres : 14 entités, 68 endpoints, 3 rôles, 138 tests. |
+| 0:45 | **Ce que fait l'application** | Les 8 modules : authentification, projets, serveurs, applications, monitoring, alertes, dashboard, déploiement. Chiffres : 14 entités, 68 endpoints, 3 rôles, 139 tests. |
 | 1:30 | **Architecture** | Schéma de `ARCHITECTURE_ET_UML.md` : navigateur → Next.js (proxy + cookie `httpOnly`) → API NestJS → PostgreSQL. Dire pourquoi : jeton hors de portée du JavaScript, pas de CORS, adresse Docker interne masquée. |
 | 2:15 | **Modèle de données** | Diagramme ER : la chaîne Projet → Environnement → Serveur → Application/Mesure/Alerte ; tables de liaison ; rien n'est dupliqué. |
 | 3:00 | **Sécurité** | JWT révocable (`tokenVersion`), 3 rôles par guards, **périmètre par projet** : une ressource d'une autre équipe répond 404. Limite de débit. Le front n'est pas la barrière. |
@@ -83,7 +83,7 @@ Le paquet `@nestjs/throttler` est en CommonJS et ne se charge pas sous Jest avec
 Dernier écrit gagne (pas de verrouillage optimiste). C'est une limite connue ; la solution serait un champ de version ou `updatedAt` comparé à la mise à jour.
 
 **Comment avez-vous testé ?**
-138 tests : 44 unitaires et 53 d'intégration sur une vraie base PostgreSQL isolée pour l'API, 41 pour l'interface. Matrice de 16 actions × 3 rôles. Le détail et les limites (couverture unitaire 21,5 %, e2e non instrumentés) sont dans `TESTING_REPORT.md`.
+139 tests : 44 unitaires et 53 d'intégration sur une vraie base PostgreSQL isolée pour l'API, 42 pour l interface. Matrice de 16 actions × 3 rôles. Le détail et les limites (couverture unitaire 21,5 %, e2e non instrumentés) sont dans `TESTING_REPORT.md`.
 
 **Docker fonctionne-t-il ?**
 Les fichiers sont écrits et la logique de démarrage de production a été vérifiée sans Docker (installation de production seule, migration, seed, service). Je n'ai pas pu construire les images sur ma machine : c'est la première chose à faire. *(Ne pas affirmer le contraire.)*
