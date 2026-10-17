@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { ActivityService } from '../activity/activity.service.js';
 import type { Alert, AlertRule, ServerStatus } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
-import { alertMessage, deriveServerStatus, isBreached, type MetricValues, metricValue } from './alert-logic.js';
+import { alertMessage, deriveServerStatus, isBreached, isCleared, type MetricValues, metricValue } from './alert-logic.js';
 
 export interface EvalServer {
   id: string;
@@ -58,8 +58,9 @@ export class AlertEvaluator {
           stillActive.push(await this.open(server, rule, value));
         }
       } else if (existing) {
-        // a usage alert stays as-is while the machine is unreachable (usage values are meaningless then)
-        if (!metric.isAvailable && rule.metric !== 'AVAILABILITY') stillActive.push(existing);
+        // a usage alert stays as-is while the machine is unreachable (usage values are meaningless then),
+        // and while the value is only just under the threshold (hysteresis: no open/close flapping)
+        if ((!metric.isAvailable && rule.metric !== 'AVAILABILITY') || !isCleared(rule, metric)) stillActive.push(existing);
         else await this.resolve(server, existing, 'back to normal');
       }
     }

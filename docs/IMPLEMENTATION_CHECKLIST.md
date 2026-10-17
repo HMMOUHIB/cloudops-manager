@@ -66,7 +66,7 @@ Legend: **Done** = implemented and verified (evidence given). **Partial** / **Op
 
 | Requirement | Status | Evidence |
 |---|---|---|
-| Jest unit tests | Done | API 43, web 41 (`TESTING_REPORT.md`) |
+| Jest unit tests | Done | API 44, web 41 (`TESTING_REPORT.md`) |
 | Integration / e2e on an isolated DB | Done | 53 e2e tests on `cloudops_test`; refuses to run if the DB name lacks "test" |
 | Lint, type-check, builds | Done | `npm run lint`, `typecheck`, `build` all pass |
 | Coverage | Partial | Unit coverage of the API is 21.5% of statements because services are exercised by the e2e suite, which is not instrumented. No coverage figure is claimed for e2e. |

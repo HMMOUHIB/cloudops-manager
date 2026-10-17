@@ -252,7 +252,7 @@ Une règle surveille une métrique (`CPU_USAGE`, `MEMORY_USAGE`, `STORAGE_USAGE`
 
 - seuil dépassé et aucune alerte ouverte pour ce couple règle/serveur : **une seule** alerte est créée ;
 - seuil toujours dépassé aux cycles suivants : la valeur de l'alerte est mise à jour, **aucun doublon** n'est créé ;
-- retour à la normale : l'alerte passe en `RESOLVED` automatiquement ;
+- retour à la normale : l'alerte passe en `RESOLVED` automatiquement, mais seulement quand la valeur est repassée **d'au moins 1 point** sous le seuil (hystérésis), pour qu'une valeur qui oscille autour du seuil ne produise pas une alerte ouverte puis fermée toutes les minutes ;
 - serveur injoignable : les règles d'usage sont ignorées (les valeurs à 0 n'auraient pas de sens) et seule la règle de disponibilité s'applique ;
 - règle désactivée : ses alertes ouvertes sont fermées au cycle suivant.
 
@@ -304,12 +304,12 @@ Contrôles étiquetés, indicateur de focus visible, navigation clavier, boîtes
 |---|---|---|
 | `npm run lint` | oxlint sur les deux applications | 0 alerte |
 | `npm run typecheck` | `tsc --noEmit` | 0 erreur |
-| `npm test -w apps/api` | 7 suites unitaires | **43 réussis** |
+| `npm test -w apps/api` | 7 suites unitaires | **44 réussis** |
 | `npm run test:e2e -w apps/api` | 4 suites d'intégration sur une vraie base PostgreSQL isolée | **53 réussis** |
 | `npm test -w apps/web` | 4 suites (Jest + Testing Library) | **41 réussis** |
 | `npm run build` | `nest build` et `next build` | succès |
 
-Soit **137 tests automatisés, tous réussis**. La couverture unitaire de l'API n'est que de 21,5 % des instructions, car les services sont vérifiés par la suite e2e, qui n'est pas instrumentée ; aucun pourcentage global n'est donc revendiqué.
+Soit **138 tests automatisés, tous réussis**. La couverture unitaire de l'API n'est que de 21,5 % des instructions, car les services sont vérifiés par la suite e2e, qui n'est pas instrumentée ; aucun pourcentage global n'est donc revendiqué.
 
 ## 9.2 Tests d'intégration
 
@@ -368,7 +368,7 @@ Le service `api` joint la base par le nom `db` ; le service `web` joint l'API pa
 
 # 13. Conclusion
 
-CloudOps Manager répond au cahier des charges : 14 entités reliées, 68 endpoints documentés, trois rôles avec une autorisation appliquée côté serveur et vérifiée par des tests (y compris l'isolation entre équipes), un monitoring simulé qui alimente de vraies alertes et de vrais incidents, une interface complète intégrée à l'API, 137 tests automatisés réussis et une documentation générée à partir du code. Les principaux choix d'architecture — proxy Next.js avec cookie `httpOnly`, périmètre par projet écrit une seule fois, jeton révocable par `tokenVersion`, simulation déterministe — sont expliqués et défendables. Le point à finaliser avant la soutenance est la **vérification de la pile Docker et le déploiement** sur une machine équipée, indiqués honnêtement comme non réalisés ici.
+CloudOps Manager répond au cahier des charges : 14 entités reliées, 68 endpoints documentés, trois rôles avec une autorisation appliquée côté serveur et vérifiée par des tests (y compris l'isolation entre équipes), un monitoring simulé qui alimente de vraies alertes et de vrais incidents, une interface complète intégrée à l'API, 138 tests automatisés réussis et une documentation générée à partir du code. Les principaux choix d'architecture — proxy Next.js avec cookie `httpOnly`, périmètre par projet écrit une seule fois, jeton révocable par `tokenVersion`, simulation déterministe — sont expliqués et défendables. Le point à finaliser avant la soutenance est la **vérification de la pile Docker et le déploiement** sur une machine équipée, indiqués honnêtement comme non réalisés ici.
 
 # 14. Annexes
 

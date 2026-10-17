@@ -1,4 +1,4 @@
-import { alertMessage, deriveServerStatus, isBreached, metricValue } from './alert-logic.js';
+import { alertMessage, deriveServerStatus, HYSTERESIS, isBreached, isCleared, metricValue } from './alert-logic.js';
 
 const ok = { cpuUsage: 90, memoryUsage: 40, storageUsage: 50, isAvailable: true };
 const down = { cpuUsage: 0, memoryUsage: 0, storageUsage: 50, isAvailable: false };
@@ -24,6 +24,17 @@ describe('alert logic', () => {
 
   it('ignores usage rules while the server is unreachable', () => {
     expect(isBreached({ metric: 'CPU_USAGE', comparison: 'LT', threshold: 10 }, down)).toBe(false);
+  });
+
+  it('keeps an alert open until the value is clearly back to normal (hysteresis)', () => {
+    const rule = { metric: 'CPU_USAGE', comparison: 'GT', threshold: 85 } as const;
+    const at = (cpuUsage: number) => ({ ...ok, cpuUsage });
+    expect(isBreached(rule, at(85.4))).toBe(true);
+    expect(isCleared(rule, at(84.5))).toBe(false); // under the threshold, but not by HYSTERESIS yet
+    expect(isCleared(rule, at(85 - HYSTERESIS))).toBe(true);
+    const low = { metric: 'AVAILABILITY', comparison: 'LT', threshold: 50 } as const;
+    expect(isCleared(low, ok)).toBe(true);
+    expect(isCleared(low, down)).toBe(false);
   });
 
   it('derives the server status from reachability and open alert severities', () => {

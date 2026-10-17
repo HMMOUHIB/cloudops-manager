@@ -34,6 +34,15 @@ export function isBreached(rule: RuleLike, m: MetricValues): boolean {
   return rule.comparison === 'GT' ? value > rule.threshold : value < rule.threshold;
 }
 
+/** Percentage points an alerting value must move back past the threshold before the alert closes (avoids flapping). */
+export const HYSTERESIS = 1;
+
+/** True when the value is clearly back to normal: strictly past the threshold by HYSTERESIS points. */
+export function isCleared(rule: RuleLike, m: MetricValues): boolean {
+  const value = metricValue(m, rule.metric);
+  return rule.comparison === 'GT' ? value <= rule.threshold - HYSTERESIS : value >= rule.threshold + HYSTERESIS;
+}
+
 /** Server status derived from reachability and the severity of its open alerts. */
 export function deriveServerStatus(isAvailable: boolean, openSeverities: Severity[]): ServerStatus {
   if (!isAvailable) return 'OFFLINE';

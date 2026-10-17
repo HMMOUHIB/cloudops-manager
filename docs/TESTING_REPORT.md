@@ -8,13 +8,13 @@ All figures below come from commands run on 2026-10-17 on the development machin
 |---|---|---|
 | `npm run lint` | oxlint on API and web sources | 0 findings |
 | `npm run typecheck` | `tsc --noEmit` on both apps | 0 errors |
-| `npm test -w apps/api` | 7 unit suites (Jest, ESM mode) | **43 passed, 0 failed** |
+| `npm test -w apps/api` | 7 unit suites (Jest, ESM mode) | **44 passed, 0 failed** |
 | `npm run test:e2e -w apps/api` | 4 integration suites against the isolated database `cloudops_test` | **53 passed, 0 failed** |
 | `npm test -w apps/web` | 4 suites (Jest + React Testing Library, jsdom) | **41 passed, 0 failed** |
 | `npm run build` | `nest build` + `next build` | both succeed |
 | `npm audit --omit=dev` | known vulnerabilities in shipped dependencies | 0 |
 
-Total: **137 automated tests, all passing**. Unit coverage of the API (statements) is 21.5%: the services and controllers are verified by the e2e suite, which is not instrumented, so no overall coverage percentage is claimed.
+Total: **138 automated tests, all passing**. Unit coverage of the API (statements) is 21.5%: the services and controllers are verified by the e2e suite, which is not instrumented, so no overall coverage percentage is claimed.
 
 ## Safety of the e2e suite
 
@@ -22,7 +22,7 @@ Total: **137 automated tests, all passing**. Unit coverage of the API (statement
 
 ## What is covered
 
-**API unit tests** - simulator determinism and per-scenario ranges; alert threshold logic (GT/LT, availability, unreachable servers, derived server status); incident lifecycle transitions; pagination helpers and sort whitelist (SQL-injection-shaped `sortBy` falls back); access filters per role; `RolesGuard` allowed/forbidden; exception mapping (no internals leaked on 500); rate-limit guard (limit, per-IP, per-email, skip); auth service (success, identical error for wrong password/unknown email/inactive account, VIEWER-only registration, hash never equals password, logout revokes); users rules (no self role change, no self delete, last administrator protected, token revocation on role change).
+**API unit tests** - simulator determinism and per-scenario ranges; alert threshold logic (GT/LT, availability, unreachable servers, hysteresis against flapping, derived server status); incident lifecycle transitions; pagination helpers and sort whitelist (SQL-injection-shaped `sortBy` falls back); access filters per role; `RolesGuard` allowed/forbidden; exception mapping (no internals leaked on 500); rate-limit guard (limit, per-IP, per-email, skip); auth service (success, identical error for wrong password/unknown email/inactive account, VIEWER-only registration, hash never equals password, logout revokes); users rules (no self role change, no self delete, last administrator protected, token revocation on role change).
 
 **API e2e tests (real PostgreSQL)**
 - *Authentication*: login, 401s, DTO validation (422) and unknown fields, `/auth/me`, public vs protected routes, registration, profile cannot change role, logout and password change revoke tokens, deactivated users cut off immediately, admin user management rules.

@@ -1,23 +1,27 @@
 # Implementation status (resume file)
 
-_Last updated: backend complete and tested; frontend not started._
+_Last updated after Phase 10. All phases are done except the items listed under "Open"._
 
 ## Completed
-- Phase 0: repo audit (see `PROJECT_AUDIT.md`). Scaffold moved to `apps/api`, original starter files parked in `.scaffold-backup/` (git-ignored, safe to delete).
-- Phase 1-3: Prisma schema (14 models) + migration `init`, NestJS modules (auth, users, teams, projects, environments, servers, applications, monitoring, alert-rules, alerts, incidents, dashboard, health), JWT + guards + RBAC + resource scoping, Swagger at `/api/docs`, seed script, simulated monitoring engine.
-- Tests: 43 unit tests (`npm test`) and 53 e2e tests (`npm run test:e2e`, isolated DB `cloudops_test`) pass.
+- Phase 0: audit (`PROJECT_AUDIT.md`). Scaffold moved to `apps/api`; original starter files parked in `.scaffold-backup/` (git-ignored, safe to delete).
+- Phases 1-3: Prisma schema (14 models) + migration `init`, 13 NestJS modules, JWT + guards + RBAC + project scoping, Swagger (68 operations), seed, simulated monitoring engine with alert hysteresis.
+- Phases 4-7: Next.js app (18 pages + 404 + access denied) with same-origin proxy and `httpOnly` cookie, charts, fleet availability strips, light/dark themes.
+- Phase 8: Dockerfiles, `docker-compose.yml`, GitHub Actions (`ci.yml`, `deploy.yml`).
+- Phase 9: lint, type-check, all tests, builds, browser inspection (admin + viewer, desktop + mobile, light + dark), live security checks.
+- Phase 10: README, API reference (generated), architecture + UML (8 Mermaid diagrams validated by rendering), French report (~5 100 words), French presentation, testing report, deployment guide, checklist.
+
+## Verified results
+- `npm run lint`, `npm run typecheck`: clean.
+- API unit 44, API e2e 53 (isolated DB), web 41: all pass. `npm run build`: OK. `npm audit --omit=dev`: 0.
+
+## Open (needs a machine/account this environment did not have)
+1. **Docker**: build both images and run `docker compose up -d --build`; verify 3 healthy services and that data survives `docker compose down` / `up` (see `DEPLOYMENT.md`). Docker was not installed here.
+2. **CI**: push to GitHub and confirm the `CI` workflow is green (never executed).
+3. **Deployment** to a VPS/cloud: not done.
+4. **Report PDF** and **screenshots** for the written report: export with pandoc (command in `DEPLOYMENT.md`) and capture from the running app.
+5. Optional bonus: WebSocket live updates (UI polls every 15-30 s).
 
 ## Environment facts
-- Docker is NOT installed on the dev machine: Compose files cannot be built/verified locally.
-- Local PostgreSQL = `npm run dev:db` (embedded-postgres on port 5433, data in `.pgdata`). `.env` at repo root (git-ignored) is configured for it.
-- Nest 12 is ESM-only; Jest runs in ESM mode (`--experimental-vm-modules`). `@nestjs/throttler` (CJS) was replaced by an in-house rate-limit guard for this reason.
+- Local PostgreSQL = `npm run dev:db` (embedded-postgres, port 5433, data in `.pgdata`). `.env` at repo root (git-ignored) is configured for it.
+- Nest 12 is ESM-only; Jest runs in ESM mode. `@nestjs/throttler` (CJS) was replaced by an in-house rate-limit guard.
 - Shell note: heredocs containing backticks or backslashes get corrupted by the tool wrapper; use the Write tool for source files.
-
-## Remaining (in order)
-1. Phase 4-7: Next.js frontend in `apps/web` (proxy route handlers with httpOnly cookie, SWR, Tailwind, recharts).
-2. Phase 8: Dockerfiles, docker-compose.yml, GitHub Actions CI.
-3. Phase 9: lint, build, browser inspection, security pass.
-4. Phase 10: docs (API_ENDPOINTS, checklist, plan, UML/ERD diagrams, French report, French presentation, README).
-
-## Next action
-Scaffold `apps/web` (Next.js App Router, TypeScript).
