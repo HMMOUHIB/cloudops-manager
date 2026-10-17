@@ -133,6 +133,10 @@ describe('Monitoring, alerts & dashboard (e2e)', () => {
     expect(viewerB.body.alerts.active).toBe(0);
     const trends = await http(app).get('/api/dashboard/trends?range=1h').set(devops()).expect(200);
     expect(trends.body.points.length).toBeGreaterThan(0);
+    const fleet = await http(app).get('/api/dashboard/fleet?range=1h').set(devops()).expect(200);
+    expect(fleet.body.servers).toHaveLength(1);
+    expect(fleet.body.servers[0]).toMatchObject({ serverId: w.serverA, status: 'WARNING' });
+    expect(fleet.body.servers[0].strip.length).toBeGreaterThan(0);
     const activity = await http(app).get('/api/dashboard/activity?limit=5').set(devops()).expect(200);
     expect(activity.body.length).toBeGreaterThan(0);
     expect(activity.body.every((x: { projectId: string }) => x.projectId === w.projectA)).toBe(true);

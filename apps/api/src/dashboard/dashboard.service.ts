@@ -100,6 +100,39 @@ export class DashboardService {
     return { range, bucketSeconds, serverCount: servers.length, source: 'SIMULATED', points: rows };
   }
 
+  /** One row per visible server with its availability strip: the dashboard "fleet heartbeat". */
+  async fleet(user: AuthUser, range: RangeKey, projectId?: string) {
+    const servers = await this.prisma.server.findMany({
+      where: { AND: [this.access.serverWhere(user), projectId ? { environment: { projectId } } : {}] },
+      orderBy: { name: 'asc' },
+      select: {
+        id: true,
+        name: true,
+        status: true,
+        environment: { select: { name: true, project: { select: { id: true, name: true } } } },
+      },
+    });
+    const ids = servers.map((s) => s.id);
+    const [{ bucketSeconds, byServer }, availability] = await Promise.all([
+      this.monitoring.bucketedPerServer(ids, range, 48),
+      this.monitoring.availability(ids, RANGE_SECONDS[range] * 1000),
+    ]);
+    return {
+      range,
+      bucketSeconds,
+      source: 'SIMULATED',
+      servers: servers.map((s) => ({
+        serverId: s.id,
+        name: s.name,
+        status: s.status,
+        environment: s.environment.name,
+        project: s.environment.project,
+        availability: availability.get(s.id) ?? null,
+        strip: byServer.get(s.id) ?? [],
+      })),
+    };
+  }
+
   async activity(user: AuthUser, limit: number) {
     const projects = await this.prisma.project.findMany({ where: this.access.projectWhere(user), select: { id: true } });
     return this.prisma.activityLog.findMany({

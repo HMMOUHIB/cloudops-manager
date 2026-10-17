@@ -114,6 +114,30 @@ export class MonitoringService {
     };
   }
 
+  /** Same aggregation as bucketed(), but kept per server (used by the fleet availability strips). */
+  async bucketedPerServer(serverIds: string[], range: RangeKey, points: number) {
+    const result = new Map<string, { time: string; availability: number | null; cpu: number | null }[]>();
+    if (serverIds.length === 0) return { bucketSeconds: 0, byServer: result };
+    const windowSeconds = RANGE_SECONDS[range];
+    const bucketSeconds = Math.max(30, Math.ceil(windowSeconds / points / 30) * 30);
+    const since = new Date(Date.now() - windowSeconds * 1000).toISOString();
+    const raw = await this.prisma.$queryRaw<{ serverId: string; bucket: Date; cpu: number | null; availability: number | null }[]>(Prisma.sql`
+      SELECT "serverId",
+             date_bin(make_interval(secs => ${bucketSeconds}::double precision), "recordedAt", TIMESTAMP '2000-01-01') AS bucket,
+             AVG("cpuUsage")::float8 AS cpu,
+             (AVG(CASE WHEN "isAvailable" THEN 100 ELSE 0 END))::float8 AS availability
+      FROM "Metric"
+      WHERE "serverId" = ANY(${serverIds}::uuid[]) AND "recordedAt" >= ${since}::timestamp
+      GROUP BY "serverId", bucket
+      ORDER BY bucket`);
+    for (const r of raw) {
+      const list = result.get(r.serverId) ?? [];
+      list.push({ time: new Date(r.bucket).toISOString(), availability: round1(r.availability), cpu: round1(r.cpu) });
+      result.set(r.serverId, list);
+    }
+    return { bucketSeconds, byServer: result };
+  }
+
   async history(user: AuthUser, serverId: string, range: RangeKey, points: number) {
     await this.assertServer(user, serverId);
     const { bucketSeconds, rows } = await this.bucketed([serverId], range, points);

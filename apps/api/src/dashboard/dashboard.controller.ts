@@ -24,6 +24,12 @@ export class DashboardController {
     return this.dashboard.trends(user, q.range, q.projectId);
   }
 
+  @Get('fleet')
+  @ApiOperation({ summary: 'Per-server availability strips over the range (fleet heartbeat board)' })
+  fleet(@CurrentUser() user: AuthUser, @Query() q: DashboardQueryDto) {
+    return this.dashboard.fleet(user, q.range, q.projectId);
+  }
+
   @Get('activity')
   @ApiOperation({ summary: 'Recent operational activity feed' })
   activity(@CurrentUser() user: AuthUser, @Query() q: ActivityQueryDto) {
