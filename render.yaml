@@ -26,7 +26,7 @@ services:
         value: 1h
       # the browser only talks to the Next.js app, which proxies to this API
       - key: CORS_ORIGINS
-        value: https://cloudops-manager.vercel.app
+        value: https://first-nest-js.vercel.app
       - key: ALLOW_REGISTRATION
         value: "false"
       - key: TRUST_PROXY
