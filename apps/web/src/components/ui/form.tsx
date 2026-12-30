@@ -1,7 +1,7 @@
 import { type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes, useId } from 'react';
 
 const control =
-  'w-full rounded-xl border border-line bg-canvas/70 px-3.5 text-fg placeholder:text-muted/70 focus-visible:border-accent disabled:opacity-60 aria-[invalid=true]:border-crit';
+  'w-full rounded-sm border border-line bg-canvas px-3.5 text-fg placeholder:text-muted/70 focus-visible:border-accent disabled:opacity-60 aria-[invalid=true]:border-crit';
 
 export function Field({
   label,

@@ -43,7 +43,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={t.id}
             role={t.kind === 'error' ? 'alert' : 'status'}
-            className="pointer-events-auto flex items-start gap-2.5 rounded-2xl border border-line bg-raised px-4 py-3 shadow-xl"
+            className="pointer-events-auto flex items-start gap-2.5 cut-sm border border-line bg-raised px-4 py-3 shadow-xl"
           >
             {t.kind === 'success' ? (
               <CircleCheck className="mt-0.5 size-4 shrink-0 text-ok" aria-hidden />

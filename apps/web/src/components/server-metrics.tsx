@@ -17,18 +17,18 @@ interface Latest {
 }
 
 const CPU_MEM: Series[] = [
-  { key: 'cpu', label: 'CPU', color: 'var(--accent)' },
-  { key: 'memory', label: 'Memory', color: 'var(--warn)' },
+  { key: 'cpu', label: 'CPU', color: 'var(--brand)' },
+  { key: 'memory', label: 'Memory', color: 'var(--moon)' },
 ];
 const STORAGE: Series[] = [{ key: 'storage', label: 'Storage', color: 'var(--ok)' }];
 const AVAILABILITY: Series[] = [{ key: 'availability', label: 'Availability', color: 'var(--ok)' }];
-const RESPONSE: Series[] = [{ key: 'responseTimeMs', label: 'Response time', color: 'var(--accent)' }];
+const RESPONSE: Series[] = [{ key: 'responseTimeMs', label: 'Response time', color: 'var(--brand)' }];
 
 function Reading({ label, value }: { label: string; value: string }) {
   return (
     <div className="px-4 py-3">
       <p className="text-[12px] text-muted">{label}</p>
-      <p className="mt-0.5 text-[20px] font-semibold">{value}</p>
+      <p className="mt-0.5 font-display text-[30px] leading-none font-extrabold italic">{value}</p>
     </div>
   );
 }
@@ -63,7 +63,7 @@ export function ServerMetrics({ serverId }: { serverId: string }) {
       </Section>
 
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-[15px] font-semibold">History</h2>
+        <h2 className="font-display text-[34px] leading-none font-extrabold uppercase italic">History</h2>
         <RangeSelect value={range} onChange={setRange} />
       </div>
 

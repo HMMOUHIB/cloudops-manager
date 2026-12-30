@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ShieldAlert, TriangleAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { ApiError } from '@/lib/api';
+import { Art, type ArtName } from '../art';
 import { Button, buttonClass } from './button';
 
 export const Skeleton = ({ className = '' }: { className?: string }) => (
@@ -22,9 +23,10 @@ export function TableSkeleton({ rows = 6, cols = 5 }: { rows?: number; cols?: nu
   );
 }
 
-export function EmptyState({ title, hint, action }: { title: string; hint?: string; action?: ReactNode }) {
+export function EmptyState({ title, hint, action, art = 'cloud' }: { title: string; hint?: string; action?: ReactNode; art?: ArtName }) {
   return (
     <div className="flex flex-col items-center gap-2 px-6 py-14 text-center">
+      <Art name={art} className="mb-1 size-20" />
       <p className="text-[15px] font-medium">{title}</p>
       {hint && <p className="max-w-sm text-muted">{hint}</p>}
       {action && <div className="mt-3">{action}</div>}
@@ -55,7 +57,7 @@ export function AccessDenied({ inline }: { inline?: boolean }) {
   return (
     <div className={`flex flex-col items-center gap-2 px-6 text-center ${inline ? 'py-12' : 'py-24'}`}>
       <ShieldAlert className="size-7 text-warn" aria-hidden />
-      <h1 className="text-lg font-semibold">Access denied</h1>
+      <h1 className="font-display text-[34px] leading-none font-extrabold uppercase italic">Access denied</h1>
       <p className="max-w-md text-muted">
         Your role does not give you access to this page. Ask an administrator if you need it.
       </p>

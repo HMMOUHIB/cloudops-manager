@@ -6,10 +6,10 @@ Full-stack platform to manage **projects, teams, servers, applications, monitori
 
 | Layer | Technology |
 |---|---|
-| Frontend | Next.js 16 (App Router), TypeScript, Tailwind CSS 4, SWR, Recharts; visual design based on `ref/clouds.mp4` |
+| Frontend | Next.js 16 (App Router), TypeScript, Tailwind CSS 4, SWR, Recharts; three.js scenes, own 3D icon set, dark and light themes |
 | Backend | NestJS 12, TypeScript, REST, Swagger/OpenAPI, class-validator |
 | Data | PostgreSQL 17, Prisma 7 (14 models) |
-| Security | JWT, Passport, Guards + role metadata, resource scoping, bcrypt, helmet, rate limit |
+| Security | JWT (httpOnly cookie), Guards + role metadata, resource scoping, bcrypt, CSP with nonce, HSTS, same-origin check, rate limit |
 | Tests | Jest (unit + e2e on a real database), React Testing Library |
 | Delivery | Docker, Docker Compose, GitHub Actions |
 
@@ -61,6 +61,14 @@ Created by the seed (`SEED_DEMO_DATA=true`). Passwords are the values you put in
 | `sara.devops@cloudops.local` | DEVOPS | `DEMO_PASSWORD` | E-Commerce Platform + Internal Analytics |
 | `viewer@cloudops.local` | VIEWER | `DEMO_PASSWORD` | E-Commerce Platform, read-only |
 | `omar.viewer@cloudops.local` | VIEWER | `DEMO_PASSWORD` | Internal Analytics + Legacy Portal (direct assignment), read-only |
+
+People can also create their own account on `/signup` when `ALLOW_REGISTRATION=true`. Such an account is always a VIEWER and sees nothing until an administrator adds it to a team or a project.
+
+## Interface
+
+- `/` is the public page for visitors and the dashboard once signed in; `/login` and `/signup` share one 3D scene.
+- The 3D objects are modelled in code (`apps/web/src/three/models.ts`). The icons and wallpapers of `apps/web/public/art` are rendered from the same models with `apps/web/scripts/render-art.mjs`.
+- three.js is loaded only by pages that show a scene. Scenes stop off screen, draw a single still frame with "reduce motion", and the pages stay usable without WebGL.
 
 ## Roles and permissions
 
@@ -121,4 +129,4 @@ The browser talks only to Next.js. Login goes through `/api/auth/login`, which s
 
 ## Known limitations
 
-Simulated metrics only; single API replica (in-memory rate limiter and monitoring timer); no WebSocket (UI polls every 15-30 s); Docker/Compose and CI written but not executed in the development environment; no cloud deployment performed.
+Simulated metrics only; single API replica (in-memory rate limiter and monitoring timer); no WebSocket (UI polls every 15-30 s); Docker Compose not executed in the development environment (CI builds both images); not deployed on AWS yet.
