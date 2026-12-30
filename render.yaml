@@ -27,8 +27,9 @@ services:
       # the browser only talks to the Next.js app, which proxies to this API
       - key: CORS_ORIGINS
         value: https://first-nest-js.vercel.app
+      # the sign-up page creates read-only accounts that see nothing until an administrator adds them to a project
       - key: ALLOW_REGISTRATION
-        value: "false"
+        value: "true"
       - key: TRUST_PROXY
         value: "1"
       # first start: migrations, then the idempotent seed (administrator + demo data)
