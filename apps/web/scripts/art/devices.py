@@ -1,5 +1,7 @@
 """Laptop and monitor showing the dashboard: python devices.py laptop,monitor <size> <samples> dark light"""
+import json
 from kit import *
+LOGO = json.load(open(HERE + '/logo.json'))
 def text(s,size,m,parent,loc):
     c=bpy.data.curves.new('x','FONT'); c.body=s; c.size=size; c.align_x='CENTER'; c.align_y='CENTER'; c.materials.append(m)
     o=bpy.data.objects.new('x',c); bpy.context.collection.objects.link(o); o.parent=parent; o.location=loc; return o
@@ -40,12 +42,10 @@ def monitor(theme,q=1,samples=96):
     box(4.5,.13,.52,(0,.028,-1.14),.05,steel(),head)
     box(4.44,.02,2.62,(0,-.034,.42),.008,black(),head)
     plane(4.06,2.42,mat('scr','#ffffff',tex=f'{WORK}/{theme}.png'),head,(0,-.0455,.43))
-    lg=empty((0,-.04,-1.15),(math.radians(90),0,0),head); 
-    # logo mark on the chin
-    me=bpy.data.meshes.new('l'); P=[(9,1),(31,1),(31,23),(23,31),(1,31),(1,9)]; k=.0095
-    me.from_pydata([((x-16)*k,(16-y)*k,.0) for x,y in P],[],[tuple(range(6))]); me.materials.append(red()); o=bpy.data.objects.new('l',me); bpy.context.collection.objects.link(o); o.parent=lg; o.location=(0,0,.006)
-    Q=[(5.5,19.5),(10.5,19.5),(13.5,10.5),(18.5,23.5),(21.7,15.5),(26.5,15.5)]; V=[Vector(((x-16)*k,(16-y)*k,.012)) for x,y in Q]
-    tube([(v,v,v) for v in V],.0125,mat('white','#ffffff',0,.4,emit=.7),lg)
+    # the logo on the chin
+    lg=empty((0,-.045,-1.14),(math.radians(90),0,0),head); k=.0074
+    for part,m,r in (('cloud',mat('ink','#1b1618',.2,.4),.0125),('bolt',mat('bolt',RED,0,.3,emit=.9),.0135)):
+        V=[Vector((x*k,y*k,0)) for x,y in LOGO[part]]; tube([(v,v,v) for v in V],r,m,lg)
     box(1.05,.1,1.1,(0,.34,.42),.04,satin(),root)
     box(1.7,1.15,.055,(0,.2,-.1),.022,steel(),root,vr=.12)
     box(1.2,.02,.03,(0,-.385,-.1),.008,red(),root)

@@ -37,7 +37,7 @@ export default async function WelcomePage() {
         <Scribbles set="fall" className="-z-10" />
         <FallingHero lines={['CloudOps', 'Manager']} />
         <header className="relative flex items-center justify-between gap-4 px-5 py-6 sm:px-10">
-          <LogoMark className="size-10" />
+          <LogoMark className="size-14" />
           <nav aria-label="Account" className="flex items-center gap-2">
             <ThemeToggle />
             {!signedIn && (

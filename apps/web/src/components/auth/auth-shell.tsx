@@ -61,8 +61,8 @@ export function AuthShell() {
         <div className="absolute top-5 right-5">
           <ThemeToggle />
         </div>
-        <Link href="/welcome" className="inline-flex items-center gap-2.5 font-display text-[24px] leading-none font-extrabold uppercase italic">
-          <LogoMark className="size-9" />
+        <Link href="/welcome" className="inline-flex items-center gap-3 font-display text-[28px] leading-none font-extrabold uppercase italic">
+          <LogoMark className="size-14" />
           CloudOps Manager
         </Link>
         <div data-state={form === scene ? 'in' : 'out'} className="auth-panel mt-7 w-full max-w-[430px]">

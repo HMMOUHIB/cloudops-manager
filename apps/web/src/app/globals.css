@@ -188,6 +188,112 @@ dialog::backdrop {
   }
 }
 
+/* The logo: neon tubes. Bright on dark; on light the cloud is ink and only the lightning glows. */
+.neon {
+  overflow: visible;
+}
+.neon-cloud {
+  stroke: #fff;
+  filter: drop-shadow(0 0 1.6px rgb(255 255 255 / 0.65));
+}
+[data-theme='light'] .neon-cloud {
+  stroke: var(--fg);
+  filter: none;
+}
+.neon-flash {
+  stroke: #ff2a55;
+  /* both ends of the outline, where the lightning leaves the cloud */
+  stroke-dasharray: 22 55 23;
+  opacity: 0;
+  animation: flash 4.8s linear infinite;
+}
+.bolt {
+  filter: drop-shadow(0 0 2px #ff1746) drop-shadow(0 0 6px rgb(224 0 56 / 0.85));
+  animation: glow 4.8s linear infinite;
+}
+[data-theme='light'] .bolt {
+  filter: drop-shadow(0 0 3px rgb(224 0 56 / 0.55));
+}
+.bolt-tube {
+  stroke: #ff1746;
+}
+.bolt-core {
+  stroke: #ffd9e1;
+}
+[data-theme='light'] .bolt-tube {
+  stroke: #e00038;
+}
+.bolt-tube,
+.bolt-core {
+  stroke-dasharray: 100 101;
+  animation: strike 4.8s linear infinite;
+}
+/* it runs down from the cloud, flickers like a tube that catches, then hums until the next strike */
+@keyframes strike {
+  0% {
+    stroke-dashoffset: 101;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  9%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes glow {
+  0%,
+  10% {
+    opacity: 1;
+  }
+  11.5% {
+    opacity: 0.25;
+  }
+  13% {
+    opacity: 1;
+  }
+  15% {
+    opacity: 0.45;
+  }
+  17%,
+  55% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.82;
+  }
+  92% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes flash {
+  0%,
+  8% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  11.5% {
+    opacity: 0.2;
+  }
+  13% {
+    opacity: 0.95;
+  }
+  15% {
+    opacity: 0.3;
+  }
+  18% {
+    opacity: 0.7;
+  }
+  40%,
+  100% {
+    opacity: 0;
+  }
+}
+
 /* Sign-in and sign-up. The picture is a square that fits its panel; every object in it is sized in cqw. */
 .auth-picture {
   container-type: size;
