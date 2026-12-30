@@ -51,8 +51,8 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 const Brand = () => (
-  <Link href="/" aria-label="CloudOps Manager home" className="flex items-center gap-2.5 font-display text-[22px] leading-none font-extrabold uppercase italic">
-    <LogoMark className="size-8" />
+  <Link href="/" aria-label="CloudOps Manager home" className="flex items-center gap-2 font-display text-[22px] leading-none font-extrabold uppercase italic">
+    <LogoMark className="size-10" />
     CloudOps Manager
   </Link>
 );
