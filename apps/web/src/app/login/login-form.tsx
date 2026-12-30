@@ -72,13 +72,9 @@ export function LoginForm({ submit = defaultSubmit }: LoginFormProps) {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex w-full max-w-sm flex-col gap-4" aria-label="Sign in">
-      <div>
-        <h2 className="font-display text-[44px] leading-none font-extrabold">Sign in</h2>
-        <p className="mt-2 text-muted">Use the account your administrator gave you.</p>
-      </div>
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4" aria-label="Sign in">
       {error && (
-        <p role="alert" className="rounded-md border border-crit/40 bg-crit/10 px-3 py-2.5 text-crit">
+        <p role="alert" className="border border-crit/40 bg-crit/10 px-3 py-2.5 text-crit">
           {error}
         </p>
       )}
@@ -88,7 +84,7 @@ export function LoginForm({ submit = defaultSubmit }: LoginFormProps) {
       <Field label="Password">
         {(p) => <Input {...p} type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />}
       </Field>
-      <Button type="submit" variant="primary" loading={loading}>
+      <Button type="submit" variant="primary" loading={loading} className="h-12 text-[16px]">
         Sign in
       </Button>
     </form>
