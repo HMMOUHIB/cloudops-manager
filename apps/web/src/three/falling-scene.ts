@@ -12,12 +12,12 @@ const DROPS: { model: ModelName; x: number; z: number; at: number; size: number;
   { model: 'container', x: 0.8, z: 2.4, at: 0.42, size: 0.84, spin: [0.6, -0.5, 0.3] },
   { model: 'database', x: 0.36, z: 2.1, at: 0.76, size: 0.72, spin: [-0.6, 0.3, 0.6] },
   { model: 'chip', x: -0.34, z: 2.3, at: 0.6, size: 0.66, spin: [0.7, 0.6, -0.2] },
-  { model: 'rocket', x: 0.08, z: 1.8, at: 0.24, size: 0.62, spin: [0.3, 0.8, 0.5] },
+  { model: 'pulse', x: 0.08, z: 1.8, at: 0.24, size: 0.62, spin: [0.3, 0.8, 0.5] },
   { model: 'shield', x: -0.95, z: 1.2, at: 0.66, size: 0.72, spin: [0.3, 0.9, 0.2] },
   { model: 'siren', x: 0.95, z: 1.4, at: 0.92, size: 0.7, spin: [-0.5, 0.5, 0.4] },
   { model: 'cloud', x: -0.55, z: -1.6, at: 0.36, size: 0.95, spin: [0.4, 0.6, 0.1] },
   { model: 'server', x: 0.55, z: -1.8, at: 0.12, size: 0.95, spin: [0.5, -0.6, 0.3] },
-  { model: 'key', x: 0.18, z: -1.5, at: 0.52, size: 0.8, spin: [0.6, 0.4, 0.6] },
+  { model: 'shield', x: 0.18, z: -1.5, at: 0.52, size: 0.8, spin: [0.6, 0.4, 0.6] },
   { model: 'database', x: -0.12, z: -2.4, at: 0.88, size: 1, spin: [0.4, 0.5, -0.5] },
   { model: 'layers', x: 0.82, z: -2.2, at: 0.7, size: 0.9, spin: [0.6, 0.3, 0.3] },
   { model: 'bell', x: -0.86, z: -2.4, at: 0.0, size: 0.95, spin: [0.5, 0.4, 0.4] },
@@ -25,7 +25,7 @@ const DROPS: { model: ModelName; x: number; z: number; at: number; size: number;
   { model: 'chip', x: 0.4, z: -4.2, at: 0.34, size: 1, spin: [0.5, 0.5, 0.2] },
   { model: 'server', x: -0.7, z: -4.6, at: 0.8, size: 1.1, spin: [0.4, -0.5, 0.4] },
   { model: 'pulse', x: 0.68, z: -4.4, at: 0.56, size: 1, spin: [0.5, 0.6, 0.1] },
-  { model: 'rocket', x: 0.02, z: -4.8, at: 0.68, size: 0.95, spin: [0.5, 0.4, 0.6] },
+  { model: 'cloud', x: 0.02, z: -4.8, at: 0.68, size: 0.95, spin: [0.5, 0.4, 0.6] },
 ];
 
 /** The title lives inside the 3D scene, so an object can really pass in front of a letter or behind it. */

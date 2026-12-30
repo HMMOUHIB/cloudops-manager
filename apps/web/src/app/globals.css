@@ -188,6 +188,89 @@ dialog::backdrop {
   }
 }
 
+/* Sign-in and sign-up. The picture is a square that fits its panel; every object in it is sized in cqw. */
+.auth-picture {
+  container-type: size;
+  background:
+    radial-gradient(60% 46% at 50% 52%, rgb(224 0 56 / 0.3), transparent 100%),
+    radial-gradient(70% 40% at 50% 0%, #4d0a20 0%, transparent 100%),
+    var(--canvas);
+}
+[data-theme='light'] .auth-picture {
+  background:
+    radial-gradient(60% 46% at 50% 54%, rgb(224 0 56 / 0.13), transparent 100%),
+    #ece7e9;
+}
+.auth-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100cqw, 104cqh);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  container-type: inline-size;
+}
+.auth-stage:not([data-ready]) {
+  visibility: hidden;
+}
+.stage-shadow {
+  background: radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / 0.75), rgb(60 0 18 / 0.35) 55%, transparent 100%);
+}
+[data-theme='light'] .stage-shadow {
+  background: radial-gradient(50% 50% at 50% 50%, rgb(90 10 35 / 0.42), rgb(120 10 45 / 0.16) 55%, transparent 100%);
+}
+.stage-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.8cqw 0;
+  corner-shape: bevel;
+  filter: drop-shadow(0 1.6cqw 1.8cqw rgb(30 0 10 / 0.38));
+}
+[data-theme='light'] .stage-card {
+  background: #fff;
+  filter: drop-shadow(0 1.6cqw 1.8cqw rgb(90 10 35 / 0.2));
+}
+.stage-disc {
+  background: var(--canvas);
+  fill: var(--canvas);
+}
+.auth-side {
+  background: var(--surface);
+}
+.auth-card {
+  background: var(--canvas);
+}
+[data-theme='light'] .auth-side {
+  background: #f7f5f6;
+}
+[data-theme='light'] :is(.stage-disc, .auth-card, .auth-card input) {
+  background: #fff;
+  fill: #fff;
+}
+/* a slow float, each object on its own beat */
+.drift {
+  animation: drift 6.5s ease-in-out infinite;
+  animation-delay: var(--drift, 0s);
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(0.9cqw);
+  }
+}
+.live-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+.auth-panel {
+  transition: opacity 0.23s ease-out;
+}
+.auth-panel[data-state='out'] {
+  opacity: 0;
+}
+
 @keyframes pulse-dot {
   0%,
   100% {

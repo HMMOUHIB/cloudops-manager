@@ -1,10 +1,10 @@
 export type ArtName =
-  | 'server' | 'database' | 'cloud' | 'container' | 'shield' | 'bell' | 'siren' | 'chip' | 'rocket' | 'key'
+  | 'server' | 'database' | 'cloud' | 'container' | 'shield' | 'bell' | 'siren' | 'chip'
   | 'layers' | 'pulse' | 'rules' | 'folder' | 'users' | 'user';
 
-/** Decorative 3D icon, rendered from src/three/models.ts by scripts/render-art.mjs. The text next to it carries the meaning. */
+/** Decorative 3D icon: a model of src/three/models.ts rendered in Blender (scripts/art/README.md). The text next to it carries the meaning. */
 export function Art({ name, className = 'size-10' }: { name: ArtName; className?: string }) {
-  return <img src={`/art/${name}.webp`} alt="" width={384} height={384} decoding="async" className={`shrink-0 select-none ${className}`} draggable={false} />;
+  return <img src={`/art/${name}.webp`} alt="" width={480} height={480} decoding="async" className={`shrink-0 select-none ${className}`} draggable={false} />;
 }
 
 /** Picks the object that looks like what the machine does, from its name; anything unknown is a server. */

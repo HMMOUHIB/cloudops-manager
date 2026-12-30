@@ -48,12 +48,3 @@ export function FallingHero({ lines }: { lines: [string, string] }) {
     </>
   );
 }
-
-/** Sign-in and sign-up: an object bursting out of a crimson trail. */
-export function LaunchArt({ model }: { model: 'key' | 'rocket' }) {
-  const { ref, ready } = useScene(async (canvas) => {
-    const [{ createLaunchScene }, { runScene }] = await Promise.all([import('@/three/launch-scene'), import('@/three/run-scene')]);
-    return runScene(canvas, createLaunchScene(canvas, model));
-  });
-  return <canvas ref={ref} aria-hidden className={`absolute inset-0 size-full transition-opacity duration-500 ${ready ? '' : 'opacity-0'}`} />;
-}

@@ -3,11 +3,10 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 
 /**
  * The CloudOps object set, modelled in code: polished steel with crimson parts. The same models fall through the
- * landing page, launch on the sign-in pages, stand in the dashboard rack and are rendered to the icon images in
- * public/art (scripts/render-art.mjs). Every model fits in a box of about 2 x 2 x 2 units centred on the origin.
+ * landing page, stand in the dashboard rack and are rendered to the images of public/art (scripts/art/README.md). Every model fits in a box of about 2 x 2 x 2 units centred on the origin.
  */
 export type ModelName =
-  | 'server' | 'database' | 'cloud' | 'container' | 'shield' | 'bell' | 'siren' | 'chip' | 'rocket' | 'key'
+  | 'server' | 'database' | 'cloud' | 'container' | 'shield' | 'bell' | 'siren' | 'chip'
   | 'layers' | 'pulse' | 'rules' | 'folder' | 'users' | 'user';
 
 export const CRIMSON = '#e00038';
@@ -140,34 +139,6 @@ const builders: Record<ModelName, (k: Kit) => THREE.Object3D[]> = {
       }
     return out;
   },
-  rocket: (k) => {
-    const fin = extrude(polygon([[0, 0.34], [0.46, -0.18], [0.46, -0.62], [0, -0.36]]), 0.06, 0.03);
-    const fins = [0, 1, 2].map((i) => {
-      const g = new THREE.Group();
-      g.add(mesh(fin, k.red, 0.36, -0.62, 0));
-      g.rotation.y = (i * Math.PI * 2) / 3 + 0.5;
-      return g;
-    });
-    return [
-      mesh(turned([[0, 1.42], [0.12, 1.3], [0.27, 1.02], [0.41, 0.6], [0.46, 0.14], [0.44, -0.46], [0.36, -0.86]]), k.steel),
-      mesh(turned([[0, 1.45], [0.13, 1.31], [0.285, 1.02], [0.315, 0.95]]), k.red),
-      ...[0.52, -0.5, -0.62].map((y) => mesh(new THREE.TorusGeometry(y > 0 ? 0.425 : 0.43, 0.028, 12, 64).rotateX(Math.PI / 2), k.dark, 0, y)),
-      mesh(new THREE.TorusGeometry(0.17, 0.05, 16, 40), k.steel, 0, 0.2, 0.43),
-      mesh(new THREE.SphereGeometry(0.16, 28, 28), k.red, 0, 0.2, 0.38),
-      mesh(lathe([[0, -0.84], [0.24, -0.84], [0.35, -1.08], [0.29, -1.08], [0.2, -0.9], [0, -0.9]]), k.dark),
-      ...fins,
-    ];
-  },
-  key: (k) => [
-    mesh(new THREE.TorusGeometry(0.46, 0.17, 28, 72), k.steel, 0, 0.86),
-    mesh(new THREE.TorusGeometry(0.24, 0.05, 16, 56), k.red, 0, 0.86),
-    mesh(cyl(0.13, 1.6), k.steel, 0, -0.42),
-    mesh(cyl(0.21, 0.2), k.red, 0, 0.22),
-    mesh(cyl(0.18, 0.08), k.steel, 0, 0.06),
-    mesh(box(0.46, 0.17, 0.17, 0.04), k.steel, 0.28, -0.84),
-    mesh(box(0.34, 0.17, 0.17, 0.04), k.steel, 0.22, -1.1),
-    mesh(box(0.13, 0.17, 0.17, 0.04), k.red, 0.5, -0.94),
-  ],
   layers: (k) =>
     [0.5, 0, -0.5].map((y, i) => {
       const m = mesh(box(1.55, 0.2, 1.55, 0.08), i === 1 ? k.red : k.steel, 0, y, 0);

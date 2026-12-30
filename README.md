@@ -66,8 +66,9 @@ People can also create their own account on `/signup` when `ALLOW_REGISTRATION=t
 
 ## Interface
 
-- `/` is the public page for visitors and the dashboard once signed in; `/login` and `/signup` share one 3D scene.
-- The 3D objects are modelled in code (`apps/web/src/three/models.ts`). The icons and wallpapers of `apps/web/public/art` are rendered from the same models with `apps/web/scripts/render-art.mjs`.
+- `/` is the public page for visitors and the dashboard once signed in.
+- The 3D objects are modelled in code (`apps/web/src/three/models.ts`). The pictures of `apps/web/public/art` are rendered from the same models in Blender (`apps/web/scripts/art/README.md`).
+- Sign-in and sign-up share one layout (`apps/web/src/app/(auth)/layout.tsx`): the picture and the form change without a page load. The movement is described in `apps/web/src/components/auth/choreography.ts`.
 - three.js is loaded only by pages that show a scene. Scenes stop off screen, draw a single still frame with "reduce motion", and the pages stay usable without WebGL.
 
 ## Roles and permissions
