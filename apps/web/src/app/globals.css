@@ -1,51 +1,47 @@
 @import 'tailwindcss';
 
-/* Design tokens, taken from the reference concept (ref/clouds.mp4): a navy-indigo app frame floating on a
-   lavender backdrop, a violet accent and four saturated tile colours. Dark is the default; light is opt-in. */
-:root {
-  --backdrop: #4a4b7e;
-  --canvas: #121130;
-  --rail: #17163c;
-  --surface: #1b1a45;
-  --raised: #262560;
-  --line: #2f2e6b;
-  --fg: #f1f0ff;
-  --muted: #a3a2d0;
-  --accent: #c4a1ff;
-  --accent-solid: #7c3aed;
+/* Ink, polished steel and one crimson. Dark: glass panels over a night data centre. Light: paper grey with the same
+   crimson. Amber = degraded, bright crimson = down, and both always come with a written status.
+   data-theme can be set on any element, so a section can keep its own mood in either theme. */
+:root,
+[data-theme='dark'] {
+  --canvas: #1a1517;
+  --surface: #211a1d;
+  --raised: #33282c;
+  --line: #48393e;
+  --fg: #faf5f7;
+  --muted: #b9abb0;
+  --brand: #e00038;
+  --accent: #ff6b8b;
+  --accent-solid: #dc0037;
   --accent-fg: #ffffff;
-  --ok: #3ddc97;
-  --warn: #ffb02e;
-  --crit: #ff6b82;
-  --tile-orange: linear-gradient(135deg, #f04a2b, #ff7a45);
-  --tile-violet: linear-gradient(135deg, #5b21b6, #8b5cf6);
-  --tile-blue: linear-gradient(135deg, #2563eb, #56b0ff);
-  --tile-amber: linear-gradient(135deg, #f59e0b, #ffc933);
+  --ok: #f3ecef;
+  --warn: #ffb62e;
+  --crit: #ff5577;
+  --moon: #9ab4f0;
   color-scheme: dark;
 }
 
-:root[data-theme='light'] {
-  --backdrop: #cfcff0;
-  --canvas: #f6f5ff;
-  --rail: #ffffff;
-  --surface: #ffffff;
-  --raised: #ecebfa;
-  --line: #dcdaf2;
-  --fg: #17163c;
-  --muted: #5b5a8a;
-  --accent: #5b2fd0;
-  --accent-solid: #6d28d9;
+[data-theme='light'] {
+  --canvas: #dedbdc;
+  --surface: #f2f0f1;
+  --raised: #d3ced0;
+  --line: #bdb4b7;
+  --fg: #1a1517;
+  --muted: #5c5055;
+  --brand: #d60036;
+  --accent: #b0002c;
+  --accent-solid: #c80032;
   --accent-fg: #ffffff;
-  --ok: #12804f;
-  --warn: #8f5a00;
-  --crit: #c4264a;
+  --ok: #3b3236;
+  --warn: #855000;
+  --crit: #bd0030;
+  --moon: #3a56a0;
   color-scheme: light;
 }
 
 @theme inline {
-  --color-backdrop: var(--backdrop);
   --color-canvas: var(--canvas);
-  --color-rail: var(--rail);
   --color-surface: var(--surface);
   --color-raised: var(--raised);
   --color-line: var(--line);
@@ -57,18 +53,21 @@
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-crit: var(--crit);
+  --color-moon: var(--moon);
+  --color-brand: var(--brand);
   --font-sans: var(--font-main), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-title), 'Arial Narrow', sans-serif;
 }
 
 html {
-  background: var(--backdrop);
+  background: var(--canvas);
 }
 
 body {
-  background: var(--backdrop);
+  background: var(--canvas);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 14.5px;
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
@@ -81,7 +80,7 @@ body {
 }
 
 dialog::backdrop {
-  background: rgb(5 8 11 / 0.65);
+  background: rgb(0 0 0 / 0.72);
 }
 
 .no-scrollbar {
@@ -89,6 +88,104 @@ dialog::backdrop {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+::selection {
+  background: var(--brand);
+  color: #fff;
+}
+
+/* Two opposite corners are cut, on panels, cards and buttons. Browsers without corner-shape round them instead. */
+.cut {
+  border-radius: 22px 0;
+  corner-shape: bevel;
+}
+.cut-sm {
+  border-radius: 10px 0;
+  corner-shape: bevel;
+}
+
+/* panels let the wallpaper through; it is already blurred, so no backdrop filter is needed */
+.glass {
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+}
+[data-theme='light'] .glass {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+}
+
+.flare {
+  background:
+    radial-gradient(90% 130% at 100% 0%, #ff1c50 0%, #c70034 26%, #6b0420 52%, transparent 78%),
+    #1a1517;
+}
+
+.wallpaper {
+  background:
+    linear-gradient(180deg, rgb(23 18 20 / 0.45), rgb(23 18 20 / 0.86) 70%),
+    url('/art/wallpaper.webp') center / cover no-repeat,
+    #1a1517;
+}
+[data-theme='light'] .wallpaper {
+  background:
+    linear-gradient(180deg, rgb(222 219 220 / 0.5), rgb(222 219 220 / 0.88) 70%),
+    url('/art/wallpaper-light.webp') center / cover no-repeat,
+    #dedbdc;
+}
+
+[data-theme='light'] .flare {
+  background:
+    radial-gradient(80% 120% at 100% 0%, #ff2355 0%, #e94a70 24%, #eba5b5 50%, transparent 80%),
+    #dedbdc;
+}
+
+/* red light falling from the top edge */
+.halo {
+  background: radial-gradient(55% 44% at 50% 0%, #6a0828 0%, transparent 100%);
+}
+[data-theme='light'] .halo {
+  background: radial-gradient(55% 44% at 50% 0%, #f2a3b5 0%, transparent 100%);
+}
+
+/* the bright band of the landing page: grey after a dark hero, white after a grey one */
+.paper {
+  background: #dedbdc;
+}
+:root[data-theme='light'] .paper {
+  background: #f6f4f5;
+}
+:root[data-theme='light'] .only-dark,
+:root:not([data-theme='light']) .only-light {
+  display: none;
+}
+
+.scribble {
+  stroke-dasharray: 1 2;
+  /* drawn in steps, about 12 a second: the hand-made look, and the rough edge is not recomputed 60 times a second */
+  animation: scribble 8s steps(20) infinite backwards;
+}
+@keyframes scribble {
+  0%,
+  12% {
+    stroke-dashoffset: 1.06;
+    opacity: 0;
+  }
+  13% {
+    opacity: 1;
+  }
+  34%,
+  74% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  93% {
+    stroke-dashoffset: -1.06;
+    opacity: 1;
+  }
+  94%,
+  100% {
+    stroke-dashoffset: -1.06;
+    opacity: 0;
+  }
 }
 
 @keyframes pulse-dot {
@@ -121,5 +218,9 @@ dialog::backdrop {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .scribble {
+    animation: none !important;
   }
 }

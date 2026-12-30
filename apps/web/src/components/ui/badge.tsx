@@ -3,9 +3,9 @@ import { humanize } from '@/lib/format';
 type Tone = 'ok' | 'warn' | 'crit' | 'neutral' | 'accent';
 
 const tones: Record<Tone, string> = {
-  ok: 'text-ok bg-ok/10 border-ok/30',
+  ok: 'text-ok bg-transparent border-line',
   warn: 'text-warn bg-warn/10 border-warn/30',
-  crit: 'text-crit bg-crit/10 border-crit/30',
+  crit: 'text-white bg-[#c80032] border-[#c80032]',
   neutral: 'text-muted bg-raised border-line',
   accent: 'text-accent bg-accent/10 border-accent/30',
 };
@@ -40,15 +40,13 @@ const toneOf: Record<string, Tone> = {
   MEMBER: 'neutral',
 };
 
-export function Badge({ value, tone, label, onArt }: { value: string; tone?: Tone; label?: string; /** sits on coloured artwork: dark pill, coloured dot */ onArt?: boolean }) {
+export function Badge({ value, tone, label }: { value: string; tone?: Tone; label?: string }) {
   const t = tone ?? toneOf[value] ?? 'neutral';
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[12px] font-semibold ${
-        onArt ? 'border-white/15 bg-black/55 text-white backdrop-blur-sm' : tones[t]
-      }`}
+      className={`inline-flex items-center gap-1.5 rounded-[3px] border px-2 py-0.5 text-[12px] font-semibold whitespace-nowrap ${tones[t]}`}
     >
-      <span aria-hidden className="size-1.5 rounded-full bg-current" style={onArt ? { color: toneColor(t) } : undefined} />
+      <span aria-hidden className="size-1.5 rounded-full bg-current" />
       {label ?? humanize(value)}
     </span>
   );

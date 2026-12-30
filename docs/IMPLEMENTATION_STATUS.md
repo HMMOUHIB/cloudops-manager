@@ -12,12 +12,12 @@ _Last updated after Phase 10. All phases are done except the items listed under 
 
 ## Verified results
 - `npm run lint`, `npm run typecheck`: clean.
-- API unit 44, API e2e 53 (isolated DB), web 42: all pass. `npm run build`: OK. `npm audit --omit=dev`: 0.
+- API unit 44, API e2e 53 (isolated DB), web 64: all pass (30 Dec 2026). `npm run build`: OK. `npm audit`: 0, dev tools included.
 
 ## Open (needs a machine/account this environment did not have)
 1. **Docker**: build both images and run `docker compose up -d --build`; verify 3 healthy services and that data survives `docker compose down` / `up` (see `DEPLOYMENT.md`). Docker was not installed here.
 2. **CI**: push to GitHub and confirm the `CI` workflow is green (never executed).
-3. **Deployment** to a VPS/cloud: not done.
+3. **Deployment**: web on Vercel, API on Render, database on Aiven. AWS deployment: not done.
 4. **Report PDF** and **screenshots** for the written report: export with pandoc (command in `DEPLOYMENT.md`) and capture from the running app.
 5. Optional bonus: WebSocket live updates (UI polls every 15-30 s).
 

@@ -32,12 +32,12 @@ export function Modal({
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
       aria-label={title}
-      className={`m-auto w-[calc(100%-2rem)] ${wide ? 'max-w-2xl' : 'max-w-lg'} rounded-3xl border border-line bg-surface p-0 text-fg shadow-2xl`}
+      className={`m-auto w-[calc(100%-2rem)] ${wide ? 'max-w-2xl' : 'max-w-lg'} cut border border-line bg-surface p-0 text-fg shadow-2xl`}
     >
       {open && (
         <div className="flex max-h-[85vh] flex-col">
           <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
-            <h2 className="text-[16px] font-bold">{title}</h2>
+            <h2 className="font-display text-[24px] leading-none font-extrabold uppercase italic">{title}</h2>
             <button type="button" onClick={onClose} aria-label="Close" className="rounded p-1 text-muted hover:text-fg">
               <X className="size-4" />
             </button>

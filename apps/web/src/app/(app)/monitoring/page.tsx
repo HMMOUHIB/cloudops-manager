@@ -15,7 +15,7 @@ import type { OverviewEntry, Page, Project } from '@/lib/types';
 const Bar = ({ value }: { value: number }) => (
   <div className="flex items-center gap-2">
     <div className="h-1.5 w-16 overflow-hidden rounded bg-raised" aria-hidden>
-      <div className="h-full rounded" style={{ width: `${value}%`, background: value >= 90 ? 'var(--crit)' : value >= 80 ? 'var(--warn)' : 'var(--accent)' }} />
+      <div className="h-full rounded" style={{ width: `${value}%`, background: value >= 90 ? 'var(--crit)' : value >= 80 ? 'var(--warn)' : 'var(--fg)' }} />
     </div>
     <span>{percent(value, 0)}</span>
   </div>

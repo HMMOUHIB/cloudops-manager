@@ -9,7 +9,8 @@ import type { LoginDto, RegisterDto } from './dto/auth.dto.js';
 import type { JwtPayload } from './jwt.strategy.js';
 
 // Compared against when the email is unknown so that response time does not reveal which emails exist.
-const DUMMY_HASH = bcrypt.hashSync('not-a-real-password', 4);
+// It must use the same bcrypt cost as real hashes: a cheaper one answers measurably faster and gives the email away.
+const DUMMY_HASH = hashPassword('not-a-real-password');
 
 @Injectable()
 export class AuthService {
@@ -23,7 +24,7 @@ export class AuthService {
 
   async login(dto: LoginDto) {
     const user = await this.prisma.user.findUnique({ where: { email: dto.email } });
-    const ok = await bcrypt.compare(dto.password, user?.passwordHash ?? DUMMY_HASH);
+    const ok = await bcrypt.compare(dto.password, user?.passwordHash ?? (await DUMMY_HASH));
     if (!user || !ok || !user.isActive) {
       this.logger.warn('Failed login attempt');
       throw new UnauthorizedException('Invalid email or password');
@@ -32,7 +33,9 @@ export class AuthService {
   }
 
   async register(dto: RegisterDto) {
-    if (this.config.get('ALLOW_REGISTRATION', 'true') !== 'true') {
+    // closed by default in production: an environment that forgets the variable must not accept sign-ups
+    const fallback = this.config.get('NODE_ENV') === 'production' ? 'false' : 'true';
+    if (this.config.get('ALLOW_REGISTRATION', fallback) !== 'true') {
       throw new ForbiddenException('Public registration is disabled');
     }
     const exists = await this.prisma.user.findUnique({ where: { email: dto.email } });

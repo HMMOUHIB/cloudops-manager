@@ -1,6 +1,7 @@
 import { type INestApplication, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import type { NextFunction, Request, Response } from 'express';
 import helmet from 'helmet';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
 
@@ -11,7 +12,10 @@ export function configureApp(app: INestApplication) {
   // behind the Next.js proxy / a reverse proxy, req.ip must come from X-Forwarded-For (set TRUST_PROXY=1)
   const trustProxy = config.get<string>('TRUST_PROXY', 'false');
   app.getHttpAdapter().getInstance().set('trust proxy', trustProxy === 'true' ? true : /^\d+$/.test(trustProxy) ? Number(trustProxy) : false);
-  app.use(helmet({ contentSecurityPolicy: false })); // CSP off only because Swagger UI uses inline scripts
+  // the API only answers JSON, so nothing may be loaded or framed; Swagger UI needs its own inline scripts
+  const strict = helmet({ contentSecurityPolicy: { useDefaults: false, directives: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] } } });
+  const docs = helmet({ contentSecurityPolicy: false });
+  app.use((req: Request, res: Response, next: NextFunction) => (req.path.startsWith('/api/docs') ? docs : strict)(req, res, next));
   app.enableCors({
     origin: config
       .get<string>('CORS_ORIGINS', 'http://localhost:3000')

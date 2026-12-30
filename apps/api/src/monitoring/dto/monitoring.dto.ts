@@ -46,17 +46,20 @@ export class MetricHistoryResponse {
   points: MetricPoint[];
 }
 
+/** A named class, not an inline type: Swagger cannot describe a property typed as Other['property'] and stops at boot. */
+export class LatestReading {
+  cpuUsage: number;
+  memoryUsage: number;
+  storageUsage: number;
+  isAvailable: boolean;
+  responseTimeMs: number | null;
+  recordedAt: Date;
+  source: string;
+}
+
 export class LatestMetricResponse {
   server: { id: string; name: string; status: string };
-  latest: {
-    cpuUsage: number;
-    memoryUsage: number;
-    storageUsage: number;
-    isAvailable: boolean;
-    responseTimeMs: number | null;
-    recordedAt: Date;
-    source: string;
-  } | null;
+  latest: LatestReading | null;
   /** Reachability over the last 24h, in percent (null when there is no sample) */
   availability24h: number | null;
 }
@@ -67,6 +70,6 @@ export class OverviewEntry {
   status: string;
   environment: string;
   project: string;
-  latest: LatestMetricResponse['latest'];
+  latest: LatestReading | null;
   availability24h: number | null;
 }
