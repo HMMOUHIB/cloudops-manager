@@ -1,9 +1,9 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { API_URL, COOKIE_SECURE, TOKEN_COOKIE } from '@/lib/env';
+import { isSameOrigin } from '@/lib/same-origin';
 
 export async function POST(request: NextRequest) {
-  const origin = request.headers.get('origin');
-  if (origin && new URL(origin).host !== request.headers.get('host')) {
+  if (!isSameOrigin(request.headers)) {
     return NextResponse.json({ message: 'Cross-origin request refused' }, { status: 403 });
   }
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };

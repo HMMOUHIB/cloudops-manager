@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "description": "CloudOps Manager - NestJS + Next.js cloud resource management platform",
-  "workspaces": ["apps/api", "apps/web"],
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
   "scripts": {
     "dev:db": "node scripts/dev-db.mjs",
     "dev:api": "npm run start:dev -w apps/api",
@@ -18,5 +21,13 @@
   },
   "devDependencies": {
     "embedded-postgres": "17.10.0-beta.17"
+  },
+  "overrides": {
+    "effect": "^3.22.6",
+    "mysql2": "^3.27.0",
+    "parse5": "^8.1.1",
+    "minimatch": "^11.0.31",
+    "glob": "^15.0.20",
+    "test-exclude": "^8.0.0"
   }
 }

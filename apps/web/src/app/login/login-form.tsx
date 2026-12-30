@@ -17,8 +17,17 @@ const defaultSubmit = (email: string, password: string) =>
     body: JSON.stringify({ email, password }),
   });
 
-/** Only same-site relative paths are accepted as a post-login destination (no open redirect). */
-export const safeNext = (next: string | null) => (next && next.startsWith('/') && !next.startsWith('//') ? next : '/');
+/**
+ * Only same-site relative paths are accepted as a post-login destination (no open redirect).
+ * The value is resolved like the browser will: a prefix check alone lets "/\\evil.example" and "/<tab>/evil.example"
+ * through, and browsers read both as "//evil.example".
+ */
+export function safeNext(next: string | null): string {
+  const base = 'http://same-site.invalid';
+  if (!next?.startsWith('/') || !URL.canParse(next, base)) return '/';
+  const url = new URL(next, base);
+  return url.origin === base && !url.pathname.startsWith('//') ? url.pathname + url.search + url.hash : '/';
+}
 
 export function LoginForm({ submit = defaultSubmit }: LoginFormProps) {
   const router = useRouter();
@@ -65,8 +74,8 @@ export function LoginForm({ submit = defaultSubmit }: LoginFormProps) {
   return (
     <form onSubmit={onSubmit} noValidate className="flex w-full max-w-sm flex-col gap-4" aria-label="Sign in">
       <div>
-        <h2 className="text-2xl font-extrabold">Sign in</h2>
-        <p className="mt-1 text-muted">Use the account your administrator gave you.</p>
+        <h2 className="font-display text-[44px] leading-none font-extrabold">Sign in</h2>
+        <p className="mt-2 text-muted">Use the account your administrator gave you.</p>
       </div>
       {error && (
         <p role="alert" className="rounded-md border border-crit/40 bg-crit/10 px-3 py-2.5 text-crit">
