@@ -6,6 +6,7 @@ import { LogoMark } from '@/components/logo';
 import { FallingHero } from '@/components/scenes';
 import { Scribbles } from '@/components/scribbles';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { WakeApi } from '@/components/wake-api';
 import { buttonClass } from '@/components/ui/button';
 import { TOKEN_COOKIE } from '@/lib/env';
 
@@ -30,6 +31,7 @@ export default async function WelcomePage() {
   const main = signedIn ? { href: '/', label: 'Open the dashboard' } : { href: '/signup', label: 'Create an account' };
   return (
     <div className="bg-canvas">
+      <WakeApi />
       <section className="relative isolate h-[100svh] min-h-[620px] overflow-hidden bg-canvas text-fg">
         <div aria-hidden className="absolute inset-0 -z-20 halo" />
         <Scribbles set="fall" className="-z-10" />

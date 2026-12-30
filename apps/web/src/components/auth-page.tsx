@@ -4,11 +4,13 @@ import { LogoMark } from './logo';
 import { LaunchArt } from './scenes';
 import { Scribbles } from './scribbles';
 import { ThemeToggle } from './theme-toggle';
+import { WakeApi } from './wake-api';
 
 /** Frame of the sign-in and sign-up pages: the launch scene fills the page, the form sits on the right. */
 export function AuthPage({ model, title, children, aside }: { model: 'key' | 'rocket'; title: [string, string]; children: ReactNode; aside: { text: string; href: string; link: string } }) {
   return (
     <main className="relative isolate min-h-screen overflow-hidden bg-canvas text-fg lg:grid lg:grid-cols-[minmax(0,1fr)_500px]">
+      <WakeApi />
       <div aria-hidden className="absolute inset-0 -z-20 halo" />
       <Scribbles set="launch" className="-z-10 max-lg:h-[56vh] max-lg:[mask-image:linear-gradient(#000_72%,transparent)]" />
       <div className="absolute inset-x-0 top-0 -z-10 h-[56vh] max-lg:[mask-image:linear-gradient(#000_72%,transparent)] lg:inset-y-0 lg:right-[440px] lg:h-full">

@@ -24,7 +24,24 @@ export function runScene(canvas: HTMLCanvasElement, handle: SceneHandle, stillAt
   let time = stillAt;
   let visible = true;
 
+  // Integrated graphics: when frames keep taking longer than 1/36 s, draw fewer pixels rather than fewer frames.
+  let slow = 0;
+  let counted = 0;
+  const adapt = (ms: number) => {
+    if (ms > 200) return; // a throttled background window, not a slow machine
+    counted++;
+    if (ms > 28) slow++;
+    if (counted < 45) return;
+    const ratio = handle.renderer.getPixelRatio();
+    if (slow > 25 && ratio > 0.7) {
+      handle.renderer.setPixelRatio(Math.max(0.7, ratio * 0.75));
+      handle.renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+    }
+    slow = counted = 0;
+  };
+
   const loop = (now: number) => {
+    if (last) adapt(now - last);
     const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
     last = now;
     time += dt;

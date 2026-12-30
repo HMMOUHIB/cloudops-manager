@@ -160,7 +160,8 @@ dialog::backdrop {
 
 .scribble {
   stroke-dasharray: 1 2;
-  animation: scribble 8s cubic-bezier(0.6, 0, 0.3, 1) infinite backwards;
+  /* drawn in steps, about 12 a second: the hand-made look, and the rough edge is not recomputed 60 times a second */
+  animation: scribble 8s steps(20) infinite backwards;
 }
 @keyframes scribble {
   0%,

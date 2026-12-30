@@ -17,7 +17,7 @@ export async function openSession(request: NextRequest, endpoint: 'login' | 'reg
       method: 'POST',
       headers,
       body: await request.text(),
-      signal: AbortSignal.timeout(15_000),
+      signal: AbortSignal.timeout(55_000),
       cache: 'no-store',
     });
   } catch {

@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { type FormEvent, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Field, Input } from '@/components/ui/form';
+import { WaitingNote } from '@/components/wake-api';
 
 export interface LoginFormProps {
   /** injectable for tests */
@@ -87,6 +88,7 @@ export function LoginForm({ submit = defaultSubmit }: LoginFormProps) {
       <Button type="submit" variant="primary" loading={loading} className="h-12 text-[16px]">
         Sign in
       </Button>
+      <WaitingNote loading={loading} />
     </form>
   );
 }

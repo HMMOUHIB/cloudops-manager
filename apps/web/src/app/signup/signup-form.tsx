@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { type FormEvent, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Field, Input } from '@/components/ui/form';
+import { WaitingNote } from '@/components/wake-api';
 
 export interface SignupBody {
   name: string;
@@ -90,6 +91,7 @@ export function SignupForm({ submit = defaultSubmit }: { submit?: (body: SignupB
       <Button type="submit" variant="primary" loading={loading} className="h-12 text-[16px]">
         Create account
       </Button>
+      <WaitingNote loading={loading} />
       <p className="text-[13px] text-muted">New accounts are read-only. An administrator then adds you to a team or a project.</p>
     </form>
   );
