@@ -16,12 +16,12 @@ Format : **5 min de présentation, 10 min de démonstration, 5 min de questions*
 | Min | Diapositive | Message à dire |
 |---|---|---|
 | 0:00 | **Titre et problème** | « Une entreprise a des serveurs et des applications partout. CloudOps Manager centralise projets, serveurs, supervision, alertes et incidents. Projet réalisé seul avec NestJS, Next.js et PostgreSQL. » |
-| 0:45 | **Ce que fait l'application** | Les 8 modules : authentification, projets, serveurs, applications, monitoring, alertes, dashboard, déploiement. Chiffres : 14 entités, 68 endpoints, 3 rôles, 139 tests. |
+| 0:45 | **Ce que fait l'application** | Les 8 modules : authentification, projets, serveurs, applications, monitoring, alertes, dashboard, déploiement. Chiffres : 14 entités, 68 endpoints, 3 rôles, 163 tests. |
 | 1:30 | **Architecture** | Schéma de `ARCHITECTURE_ET_UML.md` : navigateur → Next.js (proxy + cookie `httpOnly`) → API NestJS → PostgreSQL. Dire pourquoi : jeton hors de portée du JavaScript, pas de CORS, adresse Docker interne masquée. |
 | 2:15 | **Modèle de données** | Diagramme ER : la chaîne Projet → Environnement → Serveur → Application/Mesure/Alerte ; tables de liaison ; rien n'est dupliqué. |
 | 3:00 | **Sécurité** | JWT révocable (`tokenVersion`), 3 rôles par guards, **périmètre par projet** : une ressource d'une autre équipe répond 404. Limite de débit. Le front n'est pas la barrière. |
 | 3:45 | **Monitoring simulé, honnêtement** | Données **simulées** et étiquetées ; générateur déterministe ; une alerte par couple règle/serveur ; alerte critique → incident. Fournisseur remplaçable par un agent réel. |
-| 4:30 | **Ce qui reste / limites** | Docker et déploiement non vérifiés ici (pas de Docker sur ma machine) ; une seule réplique d'API ; pas de WebSocket. Transition : « Je vous montre le fonctionnement. » |
+| 4:30 | **Ce qui reste / limites** | Déployé en ligne (Vercel, Render, Aiven) et testé sur AWS le 1er janvier 2027. Limites : mesures simulées ; une seule réplique d'API ; pas de WebSocket. Transition : « Je vous montre le fonctionnement. » |
 
 ## 2. Démonstration (10 minutes)
 
@@ -37,7 +37,7 @@ Format : **5 min de présentation, 10 min de démonstration, 5 min de questions*
 | 7:30 | **Fenêtre privée, compte viewer** : tableau de bord (5 serveurs au lieu de 9), page Servers (aucun bouton d'écriture), URL `/users` | Page « Access denied » ; périmètre réduit | « Les boutons sont masqués, mais surtout l'API refuse. » |
 | 8:30 | **Swagger** `/api/docs` : *Authorize* avec le jeton viewer, `POST /api/servers` | Réponse **403** ; puis `GET /api/servers/{id d'un serveur d'une autre équipe}` → **404** | « 404 et non 403 : on ne révèle pas l'existence. » |
 | 9:15 | Terminal : `npm run test:e2e -w apps/api` | 53 tests réussis en environ 15 s | « Base isolée de test, garde-fou sur le nom de la base. » |
-| 9:45 | Conclusion (10 s) | | « Reste : vérifier Docker et déployer sur un VPS. » |
+| 9:45 | Conclusion (10 s) | | « L'application est en ligne, et le même code a tourné sur AWS avec deux serveurs. » |
 
 **Si quelque chose échoue** : relancer `npm run db:seed` n'écrase rien ; si l'API ne répond pas, `Failed to load` → vérifier le port 4000 ; en dernier recours, montrer les captures de secours et les tests.
 
@@ -83,10 +83,16 @@ Le paquet `@nestjs/throttler` est en CommonJS et ne se charge pas sous Jest avec
 Dernier écrit gagne (pas de verrouillage optimiste). C'est une limite connue ; la solution serait un champ de version ou `updatedAt` comparé à la mise à jour.
 
 **Comment avez-vous testé ?**
-139 tests : 44 unitaires et 53 d'intégration sur une vraie base PostgreSQL isolée pour l'API, 42 pour l interface. Matrice de 16 actions × 3 rôles. Le détail et les limites (couverture unitaire 21,5 %, e2e non instrumentés) sont dans `TESTING_REPORT.md`.
+163 tests : 44 unitaires et 53 d'intégration sur une vraie base PostgreSQL isolée pour l'API, 66 pour l'interface. Matrice de 16 actions × 3 rôles. Le détail et les limites (couverture unitaire 21,5 %, e2e non instrumentés) sont dans `TESTING_REPORT.md`.
 
 **Docker fonctionne-t-il ?**
-Les fichiers sont écrits et la logique de démarrage de production a été vérifiée sans Docker (installation de production seule, migration, seed, service). Je n'ai pas pu construire les images sur ma machine : c'est la première chose à faire. *(Ne pas affirmer le contraire.)*
+Oui pour les images : l'API et le web ont été construits avec les Dockerfiles du dépôt et ont tourné dans des conteneurs sur deux serveurs EC2. La pile Compose complète n'a pas encore été lancée de bout en bout. *(Ne pas affirmer le contraire.)*
+
+**Qu'avez-vous testé sur AWS ?**
+Deux serveurs dans deux zones, derrière un load balancer. J'ai supprimé un serveur : l'Auto Scaling en a lancé un autre, et le site répondait après le remplacement. Je n'ai pas mesuré l'absence totale de coupure pendant ces trois minutes.
+
+**Avez-vous utilisé une IA ?**
+Oui, Claude, comme assistant de développement. Les commits concernés portent son nom. Je peux expliquer et modifier le code présenté.
 
 **Comment migreriez-vous vers de vraies métriques ?**
 Implémenter `MetricsProvider` avec un agent ou l'API Prometheus, le fournir à la place du simulateur ; stocker `source` différente ; le reste (alertes, graphiques) ne change pas.

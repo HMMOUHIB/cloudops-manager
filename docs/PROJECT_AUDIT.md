@@ -20,7 +20,7 @@ _Date of audit: 2026-10-17. Author: the student developing the project alone (no
 | Tool | Result |
 |---|---|
 | Node.js / npm | 22.16.0 / 11.6.0 (OK) |
-| Docker | **Not installed** on the development machine (`docker` not found). Compose files are written but could not be built locally. |
+| Docker | **Not installed** on the development machine (`docker` not found). Compose files could not be built locally; the images were later built and run on AWS. |
 | PostgreSQL | Not installed. Solved with the `embedded-postgres` npm package (real PostgreSQL 17 binaries) started by `npm run dev:db`. |
 | Ports | 3000 (web), 4000 (API), 5433 (dev PostgreSQL): no conflict. |
 

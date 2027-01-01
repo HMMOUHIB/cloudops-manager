@@ -2,7 +2,7 @@
 title: "CloudOps Manager - Rapport technique"
 subtitle: "Projet intégré NestJS / Next.js / Cloud Management"
 author: "Projet réalisé individuellement"
-date: "Octobre 2026"
+date: "Janvier 2027"
 ---
 
 # CloudOps Manager
@@ -51,10 +51,7 @@ Une entreprise fictive souhaite centraliser la gestion de ses **projets**, de se
 
 Le cahier des charges autorise des **données de monitoring simulées**. C'est le choix retenu : aucune mesure n'est prise sur une vraie machine, et l'interface l'indique en permanence (« Simulated metrics »). Le générateur est déterministe et remplaçable par une vraie source de mesures (section 7).
 
-Deux éléments n'ont **pas pu être vérifiés** dans l'environnement de développement, et ce rapport ne prétend pas le contraire :
-
-- **Docker n'est pas installé** sur la machine de développement : les Dockerfiles, le fichier Compose et le workflow GitHub Actions sont écrits, mais les images n'y ont pas été construites. Une vérification partielle a été faite (section 10).
-- **Aucun déploiement** sur un serveur distant n'a été réalisé.
+L'application est **en ligne** (Next.js sur Vercel, API sur Render, PostgreSQL sur Aiven) et a été **déployée puis testée sur AWS** le 1er janvier 2027 (section 10.4). Un point n'a pas encore été vérifié, et ce rapport ne prétend pas le contraire : la pile **Docker Compose** complète n'a pas été lancée de bout en bout, alors que les deux images ont été construites et exécutées sur AWS.
 
 Tout le reste (API, base de données, interface, tests) a été exécuté et vérifié ; les chiffres cités proviennent de commandes réellement lancées.
 
@@ -272,16 +269,11 @@ Chaque chiffre du tableau de bord a une source et un calcul définis (`Dashboard
 
 ## 8.1 Direction visuelle
 
-L'interface a été refondue à partir d'une **maquette de référence** fournie sous forme de vidéo (`ref/clouds.mp4`, un tableau de bord sombre de type « catalogue de jeux »). On en a repris le langage visuel, traduit dans le métier de l'exploitation : un **cadre d'application aux grands angles arrondis** flottant sur un fond lavande, une **barre d'icônes** à gauche, de **grandes tuiles colorées** (orange, violet, bleu, ambre) dont le pictogramme dépasse du coin, des **cartes « affiche »** sélectionnables, et un **panneau de détail** à droite avec des **jauges circulaires**.
+L'interface évoque une salle de serveurs la nuit : fond sombre, panneaux vitrés, acier et un seul accent cramoisi. Un thème clair reprend le même accent sur un gris papier. La police de texte est **Hanken Grotesk**, celle des titres **Barlow Condensed**.
 
-| Élément de la référence | Version CloudOps Manager |
-|---|---|
-| Tuiles colorées | Serveurs, alertes actives, incidents, applications (chacune est un lien) |
-| Rangée « récemment joués » | « Needs attention » : serveurs hors ligne, critiques, en avertissement ou en maintenance |
-| Cartes d'affiche | Une carte par serveur : couleur stable, statut, frise de disponibilité, nom |
-| Panneau de détail | Le serveur choisi : spécifications, jauges CPU / mémoire / disponibilité 24 h, courbe des 6 dernières heures |
+Le tableau de bord s'ouvre sur une **baie de serveurs en 3D** : chaque serveur de la flotte y a sa place et s'allume quand il demande une intervention. Les objets 3D sont modélisés dans le code (`apps/web/src/three/models.ts`, three.js). Les scènes s'arrêtent hors de l'écran, n'affichent qu'une image fixe si l'utilisateur demande moins d'animations, et les pages restent utilisables sans WebGL.
 
-Les choix de base : thème sombre par défaut (indigo profond), thème clair en option (mémorisé), police **Manrope** avec chiffres tabulaires pour que les mesures s'alignent, un accent violet. Les couleurs de **statut** (vert, ambre, rouge) sont réservées à l'état des ressources et toujours accompagnées d'un libellé : la couleur n'est jamais le seul signal. Les badges posés sur les illustrations colorées utilisent une pastille sombre pour rester lisibles. La barre latérale affiche icône et libellé court (le nom complet est dans `aria-label`), ce qui garde les 14 destinations repérables, contrairement à une barre d'icônes seules.
+Les couleurs de **statut** (ambre, rouge) sont réservées à l'état des ressources et toujours accompagnées d'un libellé : la couleur n'est jamais le seul signal.
 
 La **frise de disponibilité** (48 segments par serveur, construite à partir des vraies données agrégées de l'API) reste l'élément distinctif : elle apparaît sur chaque carte de serveur.
 
@@ -315,10 +307,10 @@ Contrôles étiquetés, indicateur de focus visible, navigation clavier, boîtes
 | `npm run typecheck` | `tsc --noEmit` | 0 erreur |
 | `npm test -w apps/api` | 7 suites unitaires | **44 réussis** |
 | `npm run test:e2e -w apps/api` | 4 suites d'intégration sur une vraie base PostgreSQL isolée | **53 réussis** |
-| `npm test -w apps/web` | 4 suites (Jest + Testing Library) | **42 réussis** |
+| `npm test -w apps/web` | 8 suites (Jest + Testing Library) | **66 réussis** |
 | `npm run build` | `nest build` et `next build` | succès |
 
-Soit **139 tests automatisés, tous réussis**. La couverture unitaire de l'API n'est que de 21,5 % des instructions, car les services sont vérifiés par la suite e2e, qui n'est pas instrumentée ; aucun pourcentage global n'est donc revendiqué.
+Soit **163 tests automatisés, tous réussis**. La couverture unitaire de l'API n'est que de 21,5 % des instructions, car les services sont vérifiés par la suite e2e, qui n'est pas instrumentée ; aucun pourcentage global n'est donc revendiqué.
 
 ## 9.2 Tests d'intégration
 
@@ -345,7 +337,23 @@ Le service `api` joint la base par le nom `db` ; le service `web` joint l'API pa
 
 ## 10.3 État de la vérification
 
-**Les images n'ont pas été construites ni la pile lancée** : Docker n'est pas installé sur la machine de développement. Ce qui a été vérifié à la place : un dossier propre contenant uniquement les dépendances de production a exécuté le vrai `docker-entrypoint.sh` (migration sur base vide, seed, démarrage) et l'API a répondu (`/api/health/ready`, inscription refusée car `ALLOW_REGISTRATION=false`) ; la sortie `standalone` de Next.js se compile. **Reste à faire** sur une machine équipée de Docker : `docker compose up -d --build`, constater trois services sains, créer une donnée, arrêter puis relancer la pile et constater que la donnée persiste. La procédure, y compris pour un VPS avec HTTPS, est dans `docs/DEPLOYMENT.md`. Le workflow CI n'a jamais été exécuté sur GitHub.
+Les deux images ont été construites avec ces Dockerfiles et exécutées sur AWS le 1er janvier 2027 : migration, seed et démarrage par le véritable script d'entrée, puis contrôle de santé réussi. L'intégration continue construit aussi les deux images à chaque push. **Reste à faire** : lancer la pile Compose complète (`docker compose up -d --build`), constater trois services sains, puis vérifier que les données survivent à un arrêt.
+
+## 10.4 Déploiements réalisés
+
+**En ligne** : Next.js sur Vercel, API sur Render (image Docker décrite par `render.yaml`), PostgreSQL sur Aiven avec vérification TLS du certificat. L'API s'endort quand personne ne l'utilise : la première requête peut prendre environ une minute.
+
+**Sur AWS** (région us-east-1, compte de laboratoire) :
+
+- un VPC sur deux zones, avec des sous-réseaux publics et privés ;
+- un Application Load Balancer, seul élément joignable depuis Internet ;
+- deux serveurs EC2 dans un groupe Auto Scaling (de 2 à 4), sans adresse publique ;
+- une base RDS PostgreSQL dans un sous-réseau privé ;
+- les images dans ECR et les secrets dans Parameter Store.
+
+Test de panne : un serveur a été supprimé volontairement. L'Auto Scaling a lancé un remplaçant et le site répondait ensuite avec le nouveau serveur. Les trois minutes du remplacement n'ont pas été observées en continu : l'absence totale de coupure n'est donc pas démontrée.
+
+Écarts assumés avec une production : une seule passerelle NAT, base dans une seule zone, pas de HTTPS. L'infrastructure a été supprimée après le test pour arrêter les coûts ; les scripts de `deploy/aws/` la reconstruisent.
 
 \newpage
 
@@ -370,14 +378,15 @@ Le service `api` joint la base par le nom `db` ; le service `web` joint l'API pa
 - Une seule réplique d'API : le limiteur de débit en mémoire et le minuteur de monitoring sont propres au processus. Pour monter en charge, déplacer les compteurs dans Redis et élire un seul exécutant du moteur.
 - Pas de WebSocket : l'interface interroge l'API toutes les 15 à 30 s (solution de repli documentée).
 - Pas de jeton de rafraîchissement : la session dure 1 h puis l'utilisateur se reconnecte (choix de sécurité plus simple qu'une rotation mal implémentée).
-- Docker, Compose, CI et déploiement non exécutés dans l'environnement de développement (section 10.3).
+- Pile Docker Compose non lancée de bout en bout (section 10.3).
+- Avec plusieurs serveurs sur AWS, chaque API exécute son propre minuteur : une mesure est enregistrée deux fois.
 - Pas de test automatisé du navigateur de bout en bout ni d'audit d'accessibilité outillé.
 
-**Perspectives** : adaptateur de métriques réelles (agent ou Prometheus), WebSocket pour les alertes, notifications par e-mail ou webhook, rôle personnalisé par projet, journal d'audit consultable, déploiement sur un VPS avec HTTPS et sauvegardes planifiées.
+**Perspectives** : adaptateur de métriques réelles (agent ou Prometheus), WebSocket pour les alertes, notifications par e-mail ou webhook, rôle personnalisé par projet, journal d'audit consultable, HTTPS et base Multi-AZ sur AWS.
 
 # 13. Conclusion
 
-CloudOps Manager répond au cahier des charges : 14 entités reliées, 68 endpoints documentés, trois rôles avec une autorisation appliquée côté serveur et vérifiée par des tests (y compris l'isolation entre équipes), un monitoring simulé qui alimente de vraies alertes et de vrais incidents, une interface complète intégrée à l'API, 139 tests automatisés réussis et une documentation générée à partir du code. Les principaux choix d'architecture — proxy Next.js avec cookie `httpOnly`, périmètre par projet écrit une seule fois, jeton révocable par `tokenVersion`, simulation déterministe — sont expliqués et défendables. Le point à finaliser avant la soutenance est la **vérification de la pile Docker et le déploiement** sur une machine équipée, indiqués honnêtement comme non réalisés ici.
+CloudOps Manager répond au cahier des charges : 14 entités reliées, 68 endpoints documentés, trois rôles avec une autorisation appliquée côté serveur et vérifiée par des tests (y compris l'isolation entre équipes), un monitoring simulé qui alimente de vraies alertes et de vrais incidents, une interface complète intégrée à l'API, 163 tests automatisés réussis et une documentation générée à partir du code. Les principaux choix d'architecture — proxy Next.js avec cookie `httpOnly`, périmètre par projet écrit une seule fois, jeton révocable par `tokenVersion`, simulation déterministe — sont expliqués et défendables. L'application est en ligne et le même code a été déployé sur AWS avec deux serveurs, un répartiteur de charge et un remplacement automatique.
 
 # 14. Annexes
 

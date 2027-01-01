@@ -1,6 +1,6 @@
 # Deployment guide
 
-> **Status**: the Docker files and CI were written but could **not be executed on the development machine (no Docker installed)**. No cloud deployment was performed. Follow the "Verify" steps on the target machine and keep what you observe for the defence.
+> **Status (1 January 2027)**: online on Vercel + Render + Aiven (section 3.1). Deployed and tested on AWS, then removed (section 3.2). The Compose stack (section 2) has not been run end to end yet.
 
 ## 1. Local, without Docker (verified path)
 
@@ -60,7 +60,21 @@ The browser only talks to the **web** container (`:3000`). The Next.js route han
 - Run **one** API replica (rate-limit counters and the monitoring engine live in the process).
 - Change the seeded demo passwords or leave `SEED_DEMO_DATA=false`.
 
-## 3. VPS / cloud outline
+## 3. Cloud
+
+### 3.1 Online now: Vercel, Render, Aiven
+
+| Part | Host | Notes |
+|---|---|---|
+| Web | Vercel | `API_INTERNAL_URL` points to the Render API |
+| API | Render (`render.yaml`, Docker) | sleeps when idle; `/api/wake` of the web app wakes it |
+| PostgreSQL | Aiven | TLS verified with the CA certificate (`DB_SSL_CA`) |
+
+### 3.2 AWS
+
+Scripts and results: [`deploy/aws/README.md`](../deploy/aws/README.md).
+
+### 3.3 VPS outline
 
 1. Create a VM (Ubuntu LTS), open ports 22, 80, 443 only.
 2. Install Docker (`curl -fsSL https://get.docker.com | sh`), clone the repository, create `.env`, run section 2.
@@ -69,7 +83,7 @@ The browser only talks to the **web** container (`:3000`). The Next.js route han
 
 ## 4. CI
 
-`.github/workflows/ci.yml` runs on every push/PR: install, lint, type-check, unit tests, e2e tests against a PostgreSQL service container, production builds, then builds both Docker images and validates `docker compose config`. It has never run on GitHub from this environment.
+`.github/workflows/ci.yml` runs on every push/PR: install, lint, type-check, unit tests, e2e tests against a PostgreSQL service container, production builds, then builds both Docker images and validates `docker compose config`.
 
 ## 5. Exporting the French report to PDF
 

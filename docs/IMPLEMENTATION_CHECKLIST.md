@@ -58,15 +58,15 @@ Legend: **Done** = implemented and verified (evidence given). **Partial** / **Op
 | Requirement | Status | Evidence / reason |
 |---|---|---|
 | Dockerfiles (api, web), Compose, persistent volume, health checks, env vars | Written | `apps/*/Dockerfile`, `docker-compose.yml` |
-| **Images and Compose stack verified** | **Open** | Docker is not installed on the development machine. Partial verification: a production-only install (`npm ci --omit=dev`) in a clean folder ran the real entrypoint (migrate -> seed -> serve) successfully; `next build` standalone output compiles. **Next action:** run `docker compose up -d --build` on a machine with Docker and tick this line (CI also builds both images). |
+| Images and Compose stack verified | Partial | Both images were built with `apps/*/Dockerfile` and ran healthy on EC2 on 1 January 2027. The Compose stack itself has not been run end to end. |
 | PostgreSQL persistence verified | Partial | Data survived API restarts on the dev database; the Compose named volume itself is unverified (same blocker) |
-| Deployed on a VPS / cloud | **Open** | No deployment was performed. `DEPLOYMENT.md` documents the procedure; `deploy.yml` is written but never run. |
+| Deployed on a VPS / cloud | Done | Online: Vercel + Render + Aiven (<https://first-nest-js.vercel.app>). AWS: deployed and tested on 1 January 2027, then removed (`deploy/aws/README.md`). |
 
 ## G. Tests and code quality (1 pt)
 
 | Requirement | Status | Evidence |
 |---|---|---|
-| Jest unit tests | Done | API 44, web 42 (`TESTING_REPORT.md`) |
+| Jest unit tests | Done | API 44, web 66 (`TESTING_REPORT.md`) |
 | Integration / e2e on an isolated DB | Done | 53 e2e tests on `cloudops_test`; refuses to run if the DB name lacks "test" |
 | Lint, type-check, builds | Done | `npm run lint`, `typecheck`, `build` all pass |
 | Coverage | Partial | Unit coverage of the API is 21.5% of statements because services are exercised by the e2e suite, which is not instrumented. No coverage figure is claimed for e2e. |
@@ -84,10 +84,11 @@ Legend: **Done** = implemented and verified (evidence given). **Partial** / **Op
 
 | Item | Status |
 |---|---|
-| CI with GitHub Actions | Written (`ci.yml`), **never executed** (no GitHub run was possible from here) |
+| CI with GitHub Actions | `ci.yml`, runs on every push and pull request |
 | Deployment workflow | Written (`deploy.yml`, manual, uses GitHub Secrets), never executed |
 | WebSocket live updates | Not implemented: the UI polls every 15-30 s (documented fallback) |
-| Real metrics / AWS-Azure deployment | Not implemented |
+| AWS deployment | Done (see section F) |
+| Real metrics | Not implemented (simulation allowed) |
 
 ## Final acceptance gate
 

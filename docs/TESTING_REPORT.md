@@ -1,6 +1,6 @@
 # Testing report
 
-All figures below come from commands run on 2026-10-17 on the development machine (Windows 11, Node 22.16, PostgreSQL 17 via `embedded-postgres`).
+Figures of 1 January 2027 (Node 22, real PostgreSQL). The manual checks at the end date from 17 October 2026, on the development machine (Windows 11, PostgreSQL 17 via `embedded-postgres`).
 
 ## Results
 
@@ -10,11 +10,11 @@ All figures below come from commands run on 2026-10-17 on the development machin
 | `npm run typecheck` | `tsc --noEmit` on both apps | 0 errors |
 | `npm test -w apps/api` | 7 unit suites (Jest, ESM mode) | **44 passed, 0 failed** |
 | `npm run test:e2e -w apps/api` | 4 integration suites against the isolated database `cloudops_test` | **53 passed, 0 failed** |
-| `npm test -w apps/web` | 4 suites (Jest + React Testing Library, jsdom) | **42 passed, 0 failed** |
+| `npm test -w apps/web` | 8 suites (Jest + React Testing Library, jsdom) | **66 passed, 0 failed** |
 | `npm run build` | `nest build` + `next build` | both succeed |
 | `npm audit --omit=dev` | known vulnerabilities in shipped dependencies | 0 |
 
-Total: **139 automated tests, all passing**. Unit coverage of the API (statements) is 21.5%: the services and controllers are verified by the e2e suite, which is not instrumented, so no overall coverage percentage is claimed.
+Total: **163 automated tests, all passing**. Unit coverage of the API (statements) is 21.5%: the services and controllers are verified by the e2e suite, which is not instrumented, so no overall coverage percentage is claimed.
 
 ## Safety of the e2e suite
 
@@ -41,6 +41,6 @@ Total: **139 automated tests, all passing**. Unit coverage of the API (statement
 
 ## Not run / limitations
 
-- `docker build` / `docker compose up`: Docker is not available on this machine. The CI workflow builds both images, but it has never run.
+- `docker compose up`: not run end to end. Both images are built by the CI workflow, and ran on AWS on 1 January 2027.
 - No automated accessibility or end-to-end browser test suite (Playwright was used interactively only).
 - No load test. The in-memory rate limiter and the single monitoring engine assume **one API replica** (documented limitation).

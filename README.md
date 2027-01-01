@@ -13,6 +13,13 @@ Full-stack platform to manage **projects, teams, servers, applications, monitori
 | Tests | Jest (unit + e2e on a real database), React Testing Library |
 | Delivery | Docker, Docker Compose, GitHub Actions |
 
+## Live and deployed
+
+| Where | What | State |
+|---|---|---|
+| [first-nest-js.vercel.app](https://first-nest-js.vercel.app) | Next.js on Vercel, API on Render, PostgreSQL on Aiven | online (the API sleeps when idle: the first request can take about a minute) |
+| AWS, us-east-1 | 2 EC2 in two zones behind a load balancer, Auto Scaling, RDS PostgreSQL | deployed and tested on 1 January 2027, then removed to stop the cost; [scripts](deploy/aws/README.md) rebuild it |
+
 ## Quick start (no Docker needed - this is the path that was executed and verified)
 
 Requirements: Node.js 22+, npm 10+.
@@ -48,7 +55,7 @@ cp .env.example .env   # replace every CHANGE_ME
 docker compose up -d --build
 ```
 
-See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). **Not verified on the development machine (Docker was not installed there).**
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). The two images were built and run on AWS on 1 January 2027; the Compose stack itself has not been run yet.
 
 ## Demo accounts
 
@@ -102,6 +109,7 @@ The backend enforces everything (`RolesGuard` + resource scoping); the UI only h
 ```
 apps/api/    NestJS API (src/<module>/, prisma/schema.prisma + migrations, test/ = e2e)
 apps/web/    Next.js app (src/app = pages and route handlers, src/components, src/lib)
+deploy/aws/  scripts of the AWS deployment (EC2, load balancer, Auto Scaling, RDS)
 docs/        audit, plan, checklist, API reference, architecture + UML (FR), report (FR), presentation (FR), testing, deployment
 scripts/     dev-db.mjs (local PostgreSQL), gen-api-docs.mjs
 docker-compose.yml, .github/workflows/, .env.example
@@ -128,6 +136,10 @@ The browser talks only to Next.js. Login goes through `/api/auth/login`, which s
 
 [Audit](docs/PROJECT_AUDIT.md) · [Plan](docs/IMPLEMENTATION_PLAN.md) · [Checklist and grading evidence](docs/IMPLEMENTATION_CHECKLIST.md) · [API endpoints](docs/API_ENDPOINTS.md) · [Architecture et UML (FR)](docs/ARCHITECTURE_ET_UML.md) · [Rapport technique (FR)](docs/RAPPORT_TECHNIQUE.md) · [Présentation (FR)](docs/PRESENTATION.md) · [Testing report](docs/TESTING_REPORT.md) · [Deployment](docs/DEPLOYMENT.md)
 
+## How it was built
+
+The application was developed from October to December 2026 in a second repository, `first-nest-js`. This repository began in November 2026 with NestJS and Next.js scaffolds (TypeORM); the history of `first-nest-js` was then joined to it, with its original dates. Claude (Anthropic) was used as a coding assistant: the commits it took part in carry its name, as author or as `Co-Authored-By`.
+
 ## Known limitations
 
-Simulated metrics only; single API replica (in-memory rate limiter and monitoring timer); no WebSocket (UI polls every 15-30 s); Docker Compose not executed in the development environment (CI builds both images); not deployed on AWS yet.
+Simulated metrics only; single API replica (in-memory rate limiter and monitoring timer); no WebSocket (UI polls every 15-30 s); the Compose stack has not been run end to end (CI builds both images and checks the file). With two servers on AWS, each API runs its own monitoring timer, so a sample is recorded twice.
