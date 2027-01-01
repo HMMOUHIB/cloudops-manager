@@ -28,4 +28,10 @@ export class UsersService {
   findAll(): Promise<User[]> {
     return this.usersRepository.find();
   }
+    findByEmailWithPassword(email: string): Promise<User | null> {
+    return this.usersRepository.findOne({
+      where: { email },
+      select: { id: true, email: true, password: true, role: true, isActive: true },
+    });
+  }
 }
