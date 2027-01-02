@@ -106,3 +106,137 @@ dialog::backdrop {
     color: #fff;
   }
 }
+
+/* Landing page */
+[data-theme="light"] {
+  --canvas: #dedbdc;
+  --surface: #f2f0f1;
+  --line: #bdb4b7;
+  --fg: #1a1517;
+  --muted: #5c5055;
+  color-scheme: light;
+}
+
+.halo {
+  background: radial-gradient(55% 44% at 50% 0%, #6a0828 0%, transparent 100%);
+}
+
+.flare {
+  background:
+    radial-gradient(90% 130% at 100% 0%, #ff1c50 0%, #c70034 26%, #6b0420 52%, transparent 78%),
+    var(--canvas);
+}
+
+/* marker strokes that draw themselves, stay, then are wiped away */
+.scribble {
+  stroke-dasharray: 1 2;
+  animation: scribble 8s steps(20) infinite backwards;
+}
+
+@keyframes scribble {
+  0%,
+  12% {
+    stroke-dashoffset: 1.06;
+    opacity: 0;
+  }
+  13% {
+    opacity: 1;
+  }
+  34%,
+  74% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  93% {
+    stroke-dashoffset: -1.06;
+    opacity: 1;
+  }
+  94%,
+  100% {
+    stroke-dashoffset: -1.06;
+    opacity: 0;
+  }
+}
+
+/* Sign-in and sign-up. The picture is a square, everything in it is sized in cqw. */
+.auth-picture {
+  container-type: size;
+  background:
+    radial-gradient(60% 46% at 50% 52%, rgb(224 0 56 / 0.3), transparent 100%),
+    radial-gradient(70% 40% at 50% 0%, #4d0a20 0%, transparent 100%),
+    var(--canvas);
+}
+
+.auth-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100cqw, 104cqh);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  container-type: inline-size;
+}
+.auth-stage:not([data-ready]) {
+  visibility: hidden;
+}
+.stage-shadow {
+  background: radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / 0.75), rgb(60 0 18 / 0.35) 55%, transparent 100%);
+}
+
+.stage-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.8cqw 0;
+  corner-shape: bevel;
+  filter: drop-shadow(0 1.6cqw 1.8cqw rgb(30 0 10 / 0.38));
+}
+
+.stage-disc {
+  background: var(--canvas);
+  fill: var(--canvas);
+}
+
+/* a slow float, each object on its own beat */
+.drift {
+  animation: drift 6.5s ease-in-out infinite;
+  animation-delay: var(--drift, 0s);
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(0.9cqw);
+  }
+}
+.live-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+.auth-panel {
+  transition: opacity 0.23s ease-out;
+}
+
+.auth-panel[data-state="out"] {
+  opacity: 0;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
