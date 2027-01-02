@@ -1,26 +1,108 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: #1a1517;
+  --surface: #231c1f;
+  --raised: #33282c;
+  --line: #48393e;
+  --fg: #faf5f7;
+  --muted: #b9abb0;
+  --brand: #e00038;
+  --accent: #ff6b8b;
+  --ok: #6fd6a4;
+  --warn: #ffb62e;
+  --crit: #ff5577;
+  --moon: #9ab4f0;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-crit: var(--crit);
+  --color-moon: var(--moon);
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--canvas);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.7);
+}
+
+@layer components {
+  /* Two opposite corners are cut, as on the logo's lightning. */
+  .cut {
+    border-radius: 14px 0;
+    corner-shape: bevel;
+  }
+
+  .panel {
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .title {
+    font: italic 800 2.5rem/1 var(--font-display);
+  }
+
+  .subtitle {
+    font: italic 800 1.5rem/1 var(--font-display);
+  }
+
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--line);
+    background: var(--canvas);
+    color: var(--fg);
+  }
+
+  .button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0 1.1rem;
+    border: 1px solid var(--line);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .button:hover:not(:disabled) {
+    background: var(--raised);
+  }
+
+  .button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  .button-main,
+  .button-main:hover:not(:disabled) {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: #fff;
+  }
 }
