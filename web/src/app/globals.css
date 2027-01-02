@@ -9,7 +9,7 @@
   --muted: #b9abb0;
   --brand: #e00038;
   --accent: #ff6b8b;
-  --ok: #6fd6a4;
+  --ok: #f3ecef;
   --warn: #ffb62e;
   --crit: #ff5577;
   --moon: #9ab4f0;
@@ -58,7 +58,13 @@ dialog::backdrop {
 
   .panel {
     border: 1px solid var(--line);
-    background: var(--surface);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+  }
+
+  /* panels let the blurred wallpaper through */
+  .glass {
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
   }
 
   .title {
@@ -105,6 +111,14 @@ dialog::backdrop {
     background: var(--brand);
     color: #fff;
   }
+}
+
+/* Behind every page of the application */
+.wallpaper {
+  background:
+    linear-gradient(180deg, rgb(23 18 20 / 0.45), rgb(23 18 20 / 0.86) 70%),
+    url("/art/wallpaper.webp") center / cover no-repeat,
+    var(--canvas);
 }
 
 /* Landing page */

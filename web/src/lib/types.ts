@@ -99,9 +99,12 @@ export interface Dashboard {
   projects: number;
   servers: number;
   applications: number;
+  runningApplications: number;
   openAlerts: number;
+  criticalAlerts: number;
   activeIncidents: number;
   serversByStatus: Record<string, number>;
+  availability: number | null;
   averageCpu: number | null;
   averageMemory: number | null;
   latestAlerts: Alert[];

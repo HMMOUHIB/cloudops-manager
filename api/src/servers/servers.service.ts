@@ -31,7 +31,7 @@ export class ServersService {
 
     const [items, total] = await this.serversRepository.findAndCount({
       where,
-      relations: { environment: true },
+      relations: { environment: { project: true } },
       order: { name: 'ASC' },
       skip: (page - 1) * limit,
       take: limit,
