@@ -11,7 +11,18 @@ applications, monitoring, alertes et incidents.
 - **Monitoring** : CPU, mémoire et disponibilité mesurés toutes les 30 secondes (valeurs **simulées**), historique et courbes
 - **Alertes** : seuils configurables, ouverture et fermeture automatiques
 - **Incidents** : une alerte critique ouvre un incident, ou rejoint celui du serveur
-- **Dashboard** : compteurs, état des serveurs, moyennes, dernières alertes
+- **Dashboard** : chaque serveur en 3D selon son état, chiffres clés, mesures du serveur choisi
+- **Utilisateurs** : un `ADMIN` consulte les comptes et en crée avec le rôle voulu
+
+## Captures
+
+| Accueil | Dashboard |
+| --- | --- |
+| ![Page d'accueil](docs/landing.jpg) | ![Dashboard avec les serveurs en 3D](docs/dashboard.jpg) |
+
+| Un serveur | Alertes |
+| --- | --- |
+| ![Mesures d'un serveur](docs/serveur.jpg) | ![Alertes et règles](docs/alerts.jpg) |
 
 ## Technologies
 
