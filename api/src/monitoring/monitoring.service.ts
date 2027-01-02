@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { Interval } from '@nestjs/schedule';
 import { InjectRepository } from '@nestjs/typeorm';
 import { MoreThanOrEqual, Not, Repository } from 'typeorm';
+import { AlertsService } from '../alerts/alerts.service';
 import { Server, ServerStatus } from '../servers/entities/server.entity';
 import { ServersService } from '../servers/servers.service';
 import { MetricQueryDto } from './dto/metric-query.dto';
@@ -19,6 +20,7 @@ export class MonitoringService {
     @InjectRepository(Server)
     private readonly serversRepository: Repository<Server>,
     private readonly serversService: ServersService,
+    private readonly alertsService: AlertsService,
   ) {}
 
   @Interval(30_000)
@@ -37,7 +39,9 @@ export class MonitoringService {
 
   async record(dto: RecordMetricDto): Promise<Metric> {
     await this.serversService.findOne(dto.serverId);
-    return this.metricsRepository.save(this.metricsRepository.create(dto));
+    const metric = await this.metricsRepository.save(this.metricsRepository.create(dto));
+    await this.alertsService.evaluate(dto);
+    return metric;
   }
 
   async history({ serverId, hours }: MetricQueryDto) {
