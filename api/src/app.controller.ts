@@ -1,12 +1,15 @@
 import { Controller, Get } from '@nestjs/common';
 import { AppService } from './app.service';
+import { Public } from './auth/decorators/public.decorator';
 
-@Controller()
+@Controller('health')
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
+  // Docker calls it to know when the API and its database are ready.
+  @Public()
   @Get()
-  getHello(): string {
-    return this.appService.getHello();
+  health() {
+    return this.appService.health();
   }
 }
