@@ -9,6 +9,7 @@ import { AuthModule } from './auth/auth.module';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
 import { RolesGuard } from './auth/guards/roles.guard';
 import { EnvironmentsModule } from './environments/environments.module';
+import { MonitoringModule } from './monitoring/monitoring.module';
 import { ProjectsModule } from './projects/projects.module';
 import { ServersModule } from './servers/servers.module';
 import { UsersModule } from './users/users.module';
@@ -38,6 +39,7 @@ import { UsersModule } from './users/users.module';
     EnvironmentsModule,
     ServersModule,
     ApplicationsModule,
+    MonitoringModule,
   ],
   controllers: [AppController],
   providers: [
