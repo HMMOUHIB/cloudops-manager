@@ -9,11 +9,13 @@ import { ApplicationsModule } from './applications/applications.module';
 import { AuthModule } from './auth/auth.module';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
 import { RolesGuard } from './auth/guards/roles.guard';
+import { DashboardModule } from './dashboard/dashboard.module';
 import { EnvironmentsModule } from './environments/environments.module';
 import { IncidentsModule } from './incidents/incidents.module';
 import { MonitoringModule } from './monitoring/monitoring.module';
 import { ProjectsModule } from './projects/projects.module';
 import { ServersModule } from './servers/servers.module';
+import { TeamsModule } from './teams/teams.module';
 import { UsersModule } from './users/users.module';
 
 @Module({
@@ -44,6 +46,8 @@ import { UsersModule } from './users/users.module';
     MonitoringModule,
     AlertsModule,
     IncidentsModule,
+    TeamsModule,
+    DashboardModule,
   ],
   controllers: [AppController],
   providers: [
