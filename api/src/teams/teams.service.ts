@@ -57,29 +57,39 @@ export class TeamsService {
 
   async addMember(id: string, userId: string): Promise<Team> {
     const team = await this.findOne(id);
-    const user = await this.usersRepository.findOneBy({ id: userId });
-    if (!user) throw new NotFoundException('User not found');
-    if (!team.members.some((member) => member.id === userId)) team.members.push(user);
-    return this.teamsRepository.save(team);
+    if (!(await this.usersRepository.existsBy({ id: userId }))) {
+      throw new NotFoundException('User not found');
+    }
+    if (!team.members.some((member) => member.id === userId)) {
+      await this.link('members', id).add(userId);
+    }
+    return this.findOne(id);
   }
 
   async removeMember(id: string, userId: string): Promise<Team> {
-    const team = await this.findOne(id);
-    team.members = team.members.filter((member) => member.id !== userId);
-    return this.teamsRepository.save(team);
+    await this.findOne(id);
+    await this.link('members', id).remove(userId);
+    return this.findOne(id);
   }
 
   async assignProject(id: string, projectId: string): Promise<Team> {
     const team = await this.findOne(id);
-    const project = await this.projectsService.findOne(projectId);
-    if (!team.projects.some((item) => item.id === projectId)) team.projects.push(project);
-    return this.teamsRepository.save(team);
+    await this.projectsService.findOne(projectId);
+    if (!team.projects.some((project) => project.id === projectId)) {
+      await this.link('projects', id).add(projectId);
+    }
+    return this.findOne(id);
   }
 
   async unassignProject(id: string, projectId: string): Promise<Team> {
-    const team = await this.findOne(id);
-    team.projects = team.projects.filter((item) => item.id !== projectId);
-    return this.teamsRepository.save(team);
+    await this.findOne(id);
+    await this.link('projects', id).remove(projectId);
+    return this.findOne(id);
+  }
+
+  // Writes one row of the join table: two changes at the same time cannot erase each other.
+  private link(relation: 'members' | 'projects', id: string) {
+    return this.teamsRepository.createQueryBuilder().relation(Team, relation).of(id);
   }
 
   private async assertNameIsFree(name: string) {
