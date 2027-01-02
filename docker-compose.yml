@@ -1,3 +1,5 @@
+# Development:  docker compose up -d                          (database only)
+# Everything:   docker compose --profile app up -d --build    (database, API and web)
 services:
   postgres:
     image: postgres:18-alpine
@@ -16,6 +18,41 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+
+  api:
+    build: ./api
+    container_name: cloudops-api
+    profiles: [app]
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # inside Docker the database is reached by its service name
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      API_PORT: 4000
+    ports:
+      - "4000:4000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4000/api/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: ./web
+    container_name: cloudops-web
+    profiles: [app]
+    restart: unless-stopped
+    environment:
+      API_URL: http://api:4000/api
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
 
 volumes:
   postgres_data:

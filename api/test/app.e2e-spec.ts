@@ -15,6 +15,9 @@ describe('Security (e2e)', () => {
 
   afterAll(() => app.close());
 
+  it('answers the health check without a token', () =>
+    request(app.getHttpServer()).get('/health').expect(200).expect({ status: 'ok' }));
+
   it.each(['/projects', '/servers', '/alerts', '/dashboard'])('GET %s needs a token', (path) =>
     request(app.getHttpServer()).get(path).expect(401),
   );
