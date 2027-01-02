@@ -14,6 +14,7 @@ export function useRole() {
   const { data } = useSWR('/api/session', load);
   return {
     email: data?.email,
+    role: data?.role,
     isAdmin: data?.role === 'ADMIN',
     canWrite: data?.role === 'ADMIN' || data?.role === 'DEVOPS',
   };

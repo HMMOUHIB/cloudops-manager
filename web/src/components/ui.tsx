@@ -1,17 +1,28 @@
-import type { ReactNode } from 'react';
+'use client';
 
-const COLORS: Record<string, string> = {
-  HEALTHY: 'text-ok',
-  RUNNING: 'text-ok',
-  ACTIVE: 'text-ok',
-  RESOLVED: 'text-ok',
-  WARNING: 'text-warn',
-  DEGRADED: 'text-warn',
-  INVESTIGATING: 'text-warn',
-  CRITICAL: 'text-crit',
-  OFFLINE: 'text-crit',
-  OPEN: 'text-crit',
-  MAINTENANCE: 'text-moon',
+import { usePathname } from 'next/navigation';
+import type { ReactNode } from 'react';
+import { artForPath } from '@/lib/nav';
+import { Art } from './art';
+
+const TONES = {
+  ok: 'border-line text-ok',
+  warn: 'border-warn/30 bg-warn/10 text-warn',
+  crit: 'border-[#c80032] bg-[#c80032] text-white',
+  off: 'border-line bg-raised text-muted',
+};
+
+const TONE_OF: Record<string, keyof typeof TONES> = {
+  HEALTHY: 'ok',
+  RUNNING: 'ok',
+  ACTIVE: 'ok',
+  RESOLVED: 'ok',
+  WARNING: 'warn',
+  DEGRADED: 'warn',
+  INVESTIGATING: 'warn',
+  CRITICAL: 'crit',
+  OFFLINE: 'crit',
+  OPEN: 'crit',
 };
 
 // "ON_PREMISE" becomes "On premise", short names such as AWS or CPU stay as they are
@@ -24,19 +35,26 @@ export const label = (value: string) => {
 export const time = (date: string) =>
   new Date(date).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' });
 
+// The colour is never the only signal: the status is always written.
 export function Status({ value }: { value: string }) {
   return (
-    <span className={`inline-flex items-center gap-2 font-semibold ${COLORS[value] ?? 'text-muted'}`}>
-      <span aria-hidden className="size-2 rotate-45 bg-current" />
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 text-xs font-semibold whitespace-nowrap ${TONES[TONE_OF[value] ?? 'off']}`}
+    >
+      <span aria-hidden className="size-1.5 rounded-full bg-current" />
       {label(value)}
     </span>
   );
 }
 
 export function PageTitle({ title, children }: { title: string; children?: ReactNode }) {
+  const art = artForPath(usePathname());
   return (
     <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
-      <h1 className="title">{title}</h1>
+      <div className="flex items-center gap-4">
+        {art && <Art name={art} className="-ml-2 size-16 sm:size-20" />}
+        <h1 className="title uppercase sm:text-6xl">{title}</h1>
+      </div>
       {children}
     </header>
   );

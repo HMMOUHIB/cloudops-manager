@@ -9,7 +9,7 @@ import { ErrorMessage, label } from './ui';
 export interface Field {
   name: string;
   label: string;
-  type?: 'text' | 'number';
+  type?: 'text' | 'number' | 'email' | 'password';
   options?: string[];
   // choices read from the API, for example the projects
   from?: string;
